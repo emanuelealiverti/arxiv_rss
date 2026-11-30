@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Why the Benjamini-Hochberg procedure tolerates correlated noise and when it does not</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Why the Benjamini-Hochberg procedure tolerates correlated noise and when it does not" />
+<meta name="author" content="Lei Sun" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The Benjamini-Hochberg (BH) procedure is proved to control the false discovery rate (FDR) under independence and positive regression dependence, yet in genomics-type data with arbitrary gene-gene correlation and two-sided tests its average false discovery proportion (FDP) is usually at or below the nominal level, while the FDP of any one data set can be far from it. We explain both facts through the realized distribution of the correlated noise. An exact identity writes the FDP of BH as $\alpha\pi_0$ times the realized inflation of the null tail at the data-chosen threshold; since every null p-value is uniform, dependence can affect…" />
+<meta name="twitter:description" property="og:description" content="The Benjamini-Hochberg (BH) procedure is proved to control the false discovery rate (FDR) under independence and positive regression dependence, yet in genomics-type data with arbitrary gene-gene correlation and two-sided tests its average false discovery proportion (FDP) is usually at or below the nominal level, while the FDP of any one data set can be far from it. We explain both facts through the realized distribution of the correlated noise. An exact identity writes the FDP of BH as $\alpha\pi_0$ times the realized inflation of the null tail at the data-chosen threshold; since every null p-value is uniform, dependence can affect…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.35461.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.35461.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-30T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Why the Benjamini-Hochberg procedure tolerates correlated noise and when it does not" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Lei Sun"},"dateModified":"2026-11-30T00:00:00+01:00","datePublished":"2026-11-30T00:00:00+01:00","description":"The Benjamini-Hochberg (BH) procedure is proved to control the false discovery rate (FDR) under independence and positive regression dependence, yet in genomics-type data with arbitrary gene-gene correlation and two-sided tests its average false discovery proportion (FDP) is usually at or below the nominal level, while the FDP of any one data set can be far from it. We explain both facts through the realized distribution of the correlated noise. An exact identity writes the FDP of BH as $\\alpha\\pi_0$ times the realized inflation of the null tail at the data-chosen threshold; since every null p-value is uniform, dependence can affect…","headline":"Why the Benjamini-Hochberg procedure tolerates correlated noise and when it does not","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.35461.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.35461.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Why the Benjamini-Hochberg procedure tolerates correlated noise and when it does not</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Lei Sun
+      <span class="sep">&middot;</span>
+      stat.ME, stat.CO
+      <span class="sep">&middot;</span>
+      30 Nov 2026
+    </div>
+  </div><div class="summary-box">Derives exact identities and asymptotic expansions for Benjamini-Hochberg's realized false discovery proportion under correlated noise using factor models.</div><h3>Abstract</h3>
+  <p>The Benjamini-Hochberg (BH) procedure is proved to control the false discovery rate (FDR) under independence and positive regression dependence, yet in genomics-type data with arbitrary gene-gene correlation and two-sided tests its average false discovery proportion (FDP) is usually at or below the nominal level, while the FDP of any one data set can be far from it. We explain both facts through the realized distribution of the correlated noise. An exact identity writes the FDP of BH as $\alpha\pi_0$ times the realized inflation of the null tail at the data-chosen threshold; since every null p-value is uniform, dependence can affect the FDR only through the coupling between that threshold and the realized null distribution. Under Gaussian noise the realized null distribution is a smooth random curve indexed by Hermite coefficients, and two-sided p-values see only the even ones. In a large-p factor model we derive the limiting FDP and, when a positive fraction of hypotheses is rejected and the correlation is weak, an expansion in the correlation strength: the mean FDP moves at the order of the mean squared correlation, whereas the FDP itself fluctuates at the order of its square root. The leading correction is the sum of a co-movement term, which is negative when the rejections are dominated by nulls, as false and total discoveries move together, and a shift term, which is positive and appears only when the dependence moves the non-null statistics coherently. This anatomy accounts for the recent counterexample of Dobriban, which lies outside the weak-correlation regime: its excess FDR comes from rare values of the factor that shift the nulls outward while pulling the signals in. Finally, with the noise distribution estimated by cashr, the identity estimates the realized FDP of BH on a given data set; on 1,000 realistic data sets it has correlation 0.96 with the true FDP.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2611.35461" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2611.35461" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

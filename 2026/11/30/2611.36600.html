@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting" />
+<meta name="author" content="Nikita Rawat, Rishikesh Yadav, Deepak Prajapati" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The asymmetric Laplace distribution (ALD) is widely used as a working likelihood in Bayesian quantile regression. Its connection to the check loss facilitates quantile estimation, but its fixed shape and exponential tails may limit density forecasts for financial losses. In this paper, we propose a family that preserves the $\tau$-quantile of the error distribution at zero while allowing its shape and tail behaviour to vary. Raising the check loss to a power $r&gt;0$ yields a power asymmetric Laplace distribution (PALD), which includes the ALD and approaches a uniform distribution as $r\to\infty$. Mixing its scale over an inverse-gamma distribution yields a…" />
+<meta name="twitter:description" property="og:description" content="The asymmetric Laplace distribution (ALD) is widely used as a working likelihood in Bayesian quantile regression. Its connection to the check loss facilitates quantile estimation, but its fixed shape and exponential tails may limit density forecasts for financial losses. In this paper, we propose a family that preserves the $\tau$-quantile of the error distribution at zero while allowing its shape and tail behaviour to vary. Raising the check loss to a power $r&gt;0$ yields a power asymmetric Laplace distribution (PALD), which includes the ALD and approaches a uniform distribution as $r\to\infty$. Mixing its scale over an inverse-gamma distribution yields a…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.36600.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.36600.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-30T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Nikita Rawat, Rishikesh Yadav, Deepak Prajapati"},"dateModified":"2026-11-30T00:00:00+01:00","datePublished":"2026-11-30T00:00:00+01:00","description":"The asymmetric Laplace distribution (ALD) is widely used as a working likelihood in Bayesian quantile regression. Its connection to the check loss facilitates quantile estimation, but its fixed shape and exponential tails may limit density forecasts for financial losses. In this paper, we propose a family that preserves the $\\tau$-quantile of the error distribution at zero while allowing its shape and tail behaviour to vary. Raising the check loss to a power $r\u0026gt;0$ yields a power asymmetric Laplace distribution (PALD), which includes the ALD and approaches a uniform distribution as $r\\to\\infty$. Mixing its scale over an inverse-gamma distribution yields a…","headline":"A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.36600.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.36600.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A Bayesian scale-mixture power-asymmetric model for quantile regression with an application to tail-risk forecasting</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Nikita Rawat, Rishikesh Yadav, Deepak Prajapati
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP
+      <span class="sep">&middot;</span>
+      30 Nov 2026
+    </div>
+  </div><div class="summary-box">Proposes a power-asymmetric Laplace scale-mixture distribution for Bayesian quantile regression, deriving tail properties and using NUTS for tail-risk forecasting.</div><h3>Abstract</h3>
+  <p>The asymmetric Laplace distribution (ALD) is widely used as a working likelihood in Bayesian quantile regression. Its connection to the check loss facilitates quantile estimation, but its fixed shape and exponential tails may limit density forecasts for financial losses. In this paper, we propose a family that preserves the $\tau$-quantile of the error distribution at zero while allowing its shape and tail behaviour to vary. Raising the check loss to a power $r&gt;0$ yields a power asymmetric Laplace distribution (PALD), which includes the ALD and approaches a uniform distribution as $r\to\infty$. Mixing its scale over an inverse-gamma distribution yields a power-scale mixture of asymmetric Laplace distributions (PSMALD), whose survival exponent depends on the mixing shape, while the power controls the body and tail behaviors. We derive the distribution and quantile functions and moments of PALD, the marginal density and tails of PSMALD, and its closed-form limiting distribution. Under misspecification in a homoscedastic location model, we show that the population projection preserves regression slopes but may shift the intercept, changing the effective quantile level. One-dimensional quadrature integrates out the latent scales before posterior sampling using the No-U-Turn sampler. Simulation studies show satisfactory parameter recovery, weak identification of large powers and the effects of misspecification on coverage. Applications to Nifty Bank, Ibovespa and the Indian rupee show that PSMALD achieves the highest mean log predictive density among the three Bayesian models at high quantile levels. At the 99\% level, it reduces check loss relative to ALD across all three datasets, while comparisons at lower levels vary. Large fitted scales identify observations during market stress.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2611.36600" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2611.36600" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

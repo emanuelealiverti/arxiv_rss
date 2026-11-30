@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Efficient and Robust Variable Selection in Large-Scale Data via $L^k$-Quantile Regression with Distributed Computation and Inference</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Efficient and Robust Variable Selection in Large-Scale Data via $L^k$-Quantile Regression with Distributed Computation and Inference" />
+<meta name="author" content="Abdellah Atanane, Abdallah Mkhadri, Karim Oualkacha" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Large-scale data analysis poses substantial challenges, including storage constraints, the presence of skewed distributions, heteroskedastic variance structures, and intricate dependencies between outcomes and high-dimensional covariates. Distributed storage offers an effective solution by alleviating the burden on any single system. The $L^k$-quantile regression framework, which extends the concepts of both quantile and expectile regression, has gained popularity due to its robustness and effectiveness, especially for $1&lt;k\leq 2$. In the context of large-scale distributed data, this work investigates penalized $L^k$-quantile regression incorporating the smoothly clipped absolute deviation (SCAD) and adaptive LASSO (aLASSO) penalties, both of which are effective for variable selection and…" />
+<meta name="twitter:description" property="og:description" content="Large-scale data analysis poses substantial challenges, including storage constraints, the presence of skewed distributions, heteroskedastic variance structures, and intricate dependencies between outcomes and high-dimensional covariates. Distributed storage offers an effective solution by alleviating the burden on any single system. The $L^k$-quantile regression framework, which extends the concepts of both quantile and expectile regression, has gained popularity due to its robustness and effectiveness, especially for $1&lt;k\leq 2$. In the context of large-scale distributed data, this work investigates penalized $L^k$-quantile regression incorporating the smoothly clipped absolute deviation (SCAD) and adaptive LASSO (aLASSO) penalties, both of which are effective for variable selection and…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.37812.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.37812.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-30T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-11-30T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Efficient and Robust Variable Selection in Large-Scale Data via $L^k$-Quantile Regression with Distributed Computation and Inference" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Abdellah Atanane, Abdallah Mkhadri, Karim Oualkacha"},"dateModified":"2026-11-30T00:00:00+01:00","datePublished":"2026-11-30T00:00:00+01:00","description":"Large-scale data analysis poses substantial challenges, including storage constraints, the presence of skewed distributions, heteroskedastic variance structures, and intricate dependencies between outcomes and high-dimensional covariates. Distributed storage offers an effective solution by alleviating the burden on any single system. The $L^k$-quantile regression framework, which extends the concepts of both quantile and expectile regression, has gained popularity due to its robustness and effectiveness, especially for $1\u0026lt;k\\leq 2$. In the context of large-scale distributed data, this work investigates penalized $L^k$-quantile regression incorporating the smoothly clipped absolute deviation (SCAD) and adaptive LASSO (aLASSO) penalties, both of which are effective for variable selection and…","headline":"Efficient and Robust Variable Selection in Large-Scale Data via $L^k$-Quantile Regression with Distributed Computation and Inference","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.37812.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/11/30/2611.37812.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Efficient and Robust Variable Selection in Large-Scale Data via $L^k$-Quantile Regression with Distributed Computation and Inference</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Abdellah Atanane, Abdallah Mkhadri, Karim Oualkacha
+      <span class="sep">&middot;</span>
+      stat.ME, stat.CO
+      <span class="sep">&middot;</span>
+      30 Nov 2026
+    </div>
+  </div><div class="summary-box">Proposes a communication-efficient surrogate for penalized L^k-quantile regression with parallel ADMM, establishing oracle properties for distributed variable selection.</div><h3>Abstract</h3>
+  <p>Large-scale data analysis poses substantial challenges, including storage constraints, the presence of skewed distributions, heteroskedastic variance structures, and intricate dependencies between outcomes and high-dimensional covariates. Distributed storage offers an effective solution by alleviating the burden on any single system. The $L^k$-quantile regression framework, which extends the concepts of both quantile and expectile regression, has gained popularity due to its robustness and effectiveness, especially for $1&lt;k\leq 2$. In the context of large-scale distributed data, this work investigates penalized $L^k$-quantile regression incorporating the smoothly clipped absolute deviation (SCAD) and adaptive LASSO (aLASSO) penalties, both of which are effective for variable selection and achieving sparse solutions in high-dimensional settings. To address the distributed nature of the data, a communication-efficient surrogate likelihood—termed the CSL$^k$ (Communication-efficient Surrogate for $L^k$-quantile regression)—is proposed as a proxy for the global loss function. A distributed optimization algorithm, based on the parallel alternating direction method of multipliers (ADMM), is developed to minimize the proposed penalized CSL$^k$ objective function. Oracle properties of the resulting estimators are established for fixed dimension and a fixed number of machines, under suitable choices of tuning parameters. The finite-sample performance of the method is evaluated through comprehensive simulation studies, and its practical utility is demonstrated through an application to a real dataset.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2611.37812" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2611.37812" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
