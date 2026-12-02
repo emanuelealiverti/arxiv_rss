@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Simulation-based uncertainty quantification implementation for the Orbiting Carbon Observatory-2/3 missions</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Simulation-based uncertainty quantification implementation for the Orbiting Carbon Observatory-2/3 missions" />
+<meta name="author" content="Jonathan Hobbs, Amy Braverman, Joaquim Teixeira, Otto Lamminpää, Matthew Shen" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The expanding role of remote sensing products in Earth system data records (ESDRs) is providing enhanced utility for science and applications through improved spatio-temporal coverage and resolution. A remote sensing retrieval algorithm produces estimates of geophysical quantities of interest (QOIs) from observed radiances. This inverse problem is subject to multiple sources of uncertainty. Simulation-based uncertainty quantification (SBUQ) is a framework for characterizing the end-to-end propagation of uncertainty through this complex observing and inference system. This work documents the implementation of SBUQ for retrievals of atmospheric carbon dioxide (CO$_2$) from the Orbiting Carbon Observatory-2 and -3 (OCO-2/3) satellites. The joint probabilistic…" />
+<meta name="twitter:description" property="og:description" content="The expanding role of remote sensing products in Earth system data records (ESDRs) is providing enhanced utility for science and applications through improved spatio-temporal coverage and resolution. A remote sensing retrieval algorithm produces estimates of geophysical quantities of interest (QOIs) from observed radiances. This inverse problem is subject to multiple sources of uncertainty. Simulation-based uncertainty quantification (SBUQ) is a framework for characterizing the end-to-end propagation of uncertainty through this complex observing and inference system. This work documents the implementation of SBUQ for retrievals of atmospheric carbon dioxide (CO$_2$) from the Orbiting Carbon Observatory-2 and -3 (OCO-2/3) satellites. The joint probabilistic…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.01404.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.01404.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-02T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-02T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Simulation-based uncertainty quantification implementation for the Orbiting Carbon Observatory-2/3 missions" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jonathan Hobbs, Amy Braverman, Joaquim Teixeira, Otto Lamminpää, Matthew Shen"},"dateModified":"2026-12-02T00:00:00+01:00","datePublished":"2026-12-02T00:00:00+01:00","description":"The expanding role of remote sensing products in Earth system data records (ESDRs) is providing enhanced utility for science and applications through improved spatio-temporal coverage and resolution. A remote sensing retrieval algorithm produces estimates of geophysical quantities of interest (QOIs) from observed radiances. This inverse problem is subject to multiple sources of uncertainty. Simulation-based uncertainty quantification (SBUQ) is a framework for characterizing the end-to-end propagation of uncertainty through this complex observing and inference system. This work documents the implementation of SBUQ for retrievals of atmospheric carbon dioxide (CO$_2$) from the Orbiting Carbon Observatory-2 and -3 (OCO-2/3) satellites. The joint probabilistic…","headline":"Simulation-based uncertainty quantification implementation for the Orbiting Carbon Observatory-2/3 missions","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.01404.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.01404.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Simulation-based uncertainty quantification implementation for the Orbiting Carbon Observatory-2/3 missions</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Jonathan Hobbs, Amy Braverman, Joaquim Teixeira, Otto Lamminpää, Matthew Shen
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      2 Dec 2026
+    </div>
+  </div><div class="summary-box">Implements simulation-based uncertainty quantification for OCO-2/3 CO2 retrievals using Monte Carlo experiments to propagate observing-system errors.</div><h3>Abstract</h3>
+  <p>The expanding role of remote sensing products in Earth system data records (ESDRs) is providing enhanced utility for science and applications through improved spatio-temporal coverage and resolution. A remote sensing retrieval algorithm produces estimates of geophysical quantities of interest (QOIs) from observed radiances. This inverse problem is subject to multiple sources of uncertainty. Simulation-based uncertainty quantification (SBUQ) is a framework for characterizing the end-to-end propagation of uncertainty through this complex observing and inference system. This work documents the implementation of SBUQ for retrievals of atmospheric carbon dioxide (CO$_2$) from the Orbiting Carbon Observatory-2 and -3 (OCO-2/3) satellites. The joint probabilistic behavior of the retrievals and true states is investigated through Monte Carlo experiments that incorporate realistic variation in atmospheric and surface conditions, along with plausible sources of error due to imperfect knowledge of the observing system. The procedure yields a statistical model for XCO$_2$, the column average CO$_2$ concentration, given the retrieved state, and this model can be applied to operational data products.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.01404" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.01404" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

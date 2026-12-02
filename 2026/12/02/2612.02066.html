@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>On the failure of bootstrapping the zeroth Betti curve</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="On the failure of bootstrapping the zeroth Betti curve" />
+<meta name="author" content="Wen Su" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="We study why the ordinary bootstrap fails for the zeroth Betti curve even after rescaling the connection distance. Roycraft et al. (2023) illustrate such a rescaling to account for the smaller number of distinct observations in a bootstrap sample and ask whether a corrected ordinary bootstrap can be consistent. We examine corrections based on the expected and realised numbers of distinct observations and show that both remain inconsistent even after matching the marginal variances. Under the expected-count correction, fluctuations in the distinct count inflate the bootstrap variance at small scales. Under the realised-count correction, overlap between resamples leads to a…" />
+<meta name="twitter:description" property="og:description" content="We study why the ordinary bootstrap fails for the zeroth Betti curve even after rescaling the connection distance. Roycraft et al. (2023) illustrate such a rescaling to account for the smaller number of distinct observations in a bootstrap sample and ask whether a corrected ordinary bootstrap can be consistent. We examine corrections based on the expected and realised numbers of distinct observations and show that both remain inconsistent even after matching the marginal variances. Under the expected-count correction, fluctuations in the distinct count inflate the bootstrap variance at small scales. Under the realised-count correction, overlap between resamples leads to a…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.02066.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.02066.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-02T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-02T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="On the failure of bootstrapping the zeroth Betti curve" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Wen Su"},"dateModified":"2026-12-02T00:00:00+01:00","datePublished":"2026-12-02T00:00:00+01:00","description":"We study why the ordinary bootstrap fails for the zeroth Betti curve even after rescaling the connection distance. Roycraft et al. (2023) illustrate such a rescaling to account for the smaller number of distinct observations in a bootstrap sample and ask whether a corrected ordinary bootstrap can be consistent. We examine corrections based on the expected and realised numbers of distinct observations and show that both remain inconsistent even after matching the marginal variances. Under the expected-count correction, fluctuations in the distinct count inflate the bootstrap variance at small scales. Under the realised-count correction, overlap between resamples leads to a…","headline":"On the failure of bootstrapping the zeroth Betti curve","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.02066.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.02066.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>On the failure of bootstrapping the zeroth Betti curve</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Wen Su
+      <span class="sep">&middot;</span>
+      stat.ME, stat.TH
+      <span class="sep">&middot;</span>
+      2 Dec 2026
+    </div>
+  </div><div class="summary-box">Ordinary bootstrap corrections for the zeroth Betti curve remain inconsistent; subsampling with m→∞ and m/n→0 recovers the joint sampling law.</div><h3>Abstract</h3>
+  <p>We study why the ordinary bootstrap fails for the zeroth Betti curve even after rescaling the connection distance. Roycraft et al. (2023) illustrate such a rescaling to account for the smaller number of distinct observations in a bootstrap sample and ask whether a corrected ordinary bootstrap can be consistent. We examine corrections based on the expected and realised numbers of distinct observations and show that both remain inconsistent even after matching the marginal variances. Under the expected-count correction, fluctuations in the distinct count inflate the bootstrap variance at small scales. Under the realised-count correction, overlap between resamples leads to a strict variance deficit at every fixed positive scale whenever the expected fraction of original observations appearing in a resample is bounded away from zero. This motivates resampling fewer observations. We show that both corrections recover the joint sampling law at finitely many scales when the resample size $m$ satisfies $m\to\infty$ and $m/n\to0$. Simulations illustrate the failure mechanisms.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.02066" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.02066" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

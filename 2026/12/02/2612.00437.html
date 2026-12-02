@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Parity counts for exact bit-by-bit PDC sampling of contingency tables</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Parity counts for exact bit-by-bit PDC sampling of contingency tables" />
+<meta name="author" content="Stephen DeSalvo" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="DeSalvo and Zhao sample a uniform $m\times n$ contingency table with margins $(\mathbf{r},\mathbf{c})$ one binary digit at a time, and decide each bit from numbers of tables with prescribed entry parities. We give a recurrence over the binary layers of a table that computes these numbers exactly. It has at most $n^{m}m^{n-1}$ arguments at each of its $1+\lfloor\log_2 M\rfloor$ depths, $M$ the largest margin, and each argument has at most $(\lfloor n/2\rfloor+1)^{m}(\lfloor m/2\rfloor+1)^{n-1}$ terms. With it the sampler returns $S$ exactly uniform tables in $O\bigl(mn2^{mn}+(\binom{n+2}{2}^{m}\binom{m+2}{2}^{n-1}+S\,mn(n/2+1)^{m}(m/2+1)^{n-1})\log M\bigr)$ operations on integers of $O(mn\log M)$ bits, and uses at most $\log_2 \mathcal{T}(\mathbf{r},\mathbf{c}) +3$…" />
+<meta name="twitter:description" property="og:description" content="DeSalvo and Zhao sample a uniform $m\times n$ contingency table with margins $(\mathbf{r},\mathbf{c})$ one binary digit at a time, and decide each bit from numbers of tables with prescribed entry parities. We give a recurrence over the binary layers of a table that computes these numbers exactly. It has at most $n^{m}m^{n-1}$ arguments at each of its $1+\lfloor\log_2 M\rfloor$ depths, $M$ the largest margin, and each argument has at most $(\lfloor n/2\rfloor+1)^{m}(\lfloor m/2\rfloor+1)^{n-1}$ terms. With it the sampler returns $S$ exactly uniform tables in $O\bigl(mn2^{mn}+(\binom{n+2}{2}^{m}\binom{m+2}{2}^{n-1}+S\,mn(n/2+1)^{m}(m/2+1)^{n-1})\log M\bigr)$ operations on integers of $O(mn\log M)$ bits, and uses at most $\log_2 \mathcal{T}(\mathbf{r},\mathbf{c}) +3$…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.00437.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.00437.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-02T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-02T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Parity counts for exact bit-by-bit PDC sampling of contingency tables" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Stephen DeSalvo"},"dateModified":"2026-12-02T00:00:00+01:00","datePublished":"2026-12-02T00:00:00+01:00","description":"DeSalvo and Zhao sample a uniform $m\\times n$ contingency table with margins $(\\mathbf{r},\\mathbf{c})$ one binary digit at a time, and decide each bit from numbers of tables with prescribed entry parities. We give a recurrence over the binary layers of a table that computes these numbers exactly. It has at most $n^{m}m^{n-1}$ arguments at each of its $1+\\lfloor\\log_2 M\\rfloor$ depths, $M$ the largest margin, and each argument has at most $(\\lfloor n/2\\rfloor+1)^{m}(\\lfloor m/2\\rfloor+1)^{n-1}$ terms. With it the sampler returns $S$ exactly uniform tables in $O\\bigl(mn2^{mn}+(\\binom{n+2}{2}^{m}\\binom{m+2}{2}^{n-1}+S\\,mn(n/2+1)^{m}(m/2+1)^{n-1})\\log M\\bigr)$ operations on integers of $O(mn\\log M)$ bits, and uses at most $\\log_2 \\mathcal{T}(\\mathbf{r},\\mathbf{c}) +3$…","headline":"Parity counts for exact bit-by-bit PDC sampling of contingency tables","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.00437.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/02/2612.00437.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Parity counts for exact bit-by-bit PDC sampling of contingency tables</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Stephen DeSalvo
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      2 Dec 2026
+    </div>
+  </div><div class="summary-box">Exact recurrences for parity counts enable bit-by-bit uniform sampling of contingency tables with fixed margins.</div><h3>Abstract</h3>
+  <table>
+  <tbody>
+    <tr>
+      <td>DeSalvo and Zhao sample a uniform $m\times n$ contingency table with margins $(\mathbf{r},\mathbf{c})$ one binary digit at a time, and decide each bit from numbers of tables with prescribed entry parities. We give a recurrence over the binary layers of a table that computes these numbers exactly. It has at most $n^{m}m^{n-1}$ arguments at each of its $1+\lfloor\log_2 M\rfloor$ depths, $M$ the largest margin, and each argument has at most $(\lfloor n/2\rfloor+1)^{m}(\lfloor m/2\rfloor+1)^{n-1}$ terms. With it the sampler returns $S$ exactly uniform tables in $O\bigl(mn2^{mn}+(\binom{n+2}{2}^{m}\binom{m+2}{2}^{n-1}+S\,mn(n/2+1)^{m}(m/2+1)^{n-1})\log M\bigr)$ operations on integers of $O(mn\log M)$ bits, and uses at most $\log_2</td>
+      <td>\mathcal{T}(\mathbf{r},\mathbf{c})</td>
+      <td>+3$ random bits per table in expectation.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.00437" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.00437" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
