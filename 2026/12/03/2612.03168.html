@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles" />
+<meta name="author" content="Yue Yu, Hou-Cheng Yang, Yujian Liu, Guanyu Hu" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer’s rebounding or a rookie’s inefficiency can define one. We propose a two-tier Bayesian mixture that separates size and career stage from roles. Branch probabilities depend on height and weight, role probabilities on career stage. A copula is essential to what a role means: the statistics have skewed, bounded margins that shift with size and career stage, while playing style lies in their dependence, including trade-offs such as three-point shooting against drawing fouls. A Gaussian…" />
+<meta name="twitter:description" property="og:description" content="Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer’s rebounding or a rookie’s inefficiency can define one. We propose a two-tier Bayesian mixture that separates size and career stage from roles. Branch probabilities depend on height and weight, role probabilities on career stage. A copula is essential to what a role means: the statistics have skewed, bounded margins that shift with size and career stage, while playing style lies in their dependence, including trade-offs such as three-point shooting against drawing fouls. A Gaussian…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/03/2612.03168.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/03/2612.03168.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-03T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-03T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Yue Yu, Hou-Cheng Yang, Yujian Liu, Guanyu Hu"},"dateModified":"2026-12-03T00:00:00+01:00","datePublished":"2026-12-03T00:00:00+01:00","description":"Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer’s rebounding or a rookie’s inefficiency can define one. We propose a two-tier Bayesian mixture that separates size and career stage from roles. Branch probabilities depend on height and weight, role probabilities on career stage. A copula is essential to what a role means: the statistics have skewed, bounded margins that shift with size and career stage, while playing style lies in their dependence, including trade-offs such as three-point shooting against drawing fouls. A Gaussian…","headline":"Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/03/2612.03168.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/03/2612.03168.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Posterior Computation over Mixture Structures for Two-Tier Bayesian Copula Models of Player Roles</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Yue Yu, Hou-Cheng Yang, Yujian Liu, Guanyu Hu
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP, stat.CO
+      <span class="sep">&middot;</span>
+      3 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer’s rebounding or a rookie’s inefficiency can define one. We propose a two-tier Bayesian mixture that separates size and career stage from roles. Branch probabilities depend on height and weight, role probabilities on career stage. A copula is essential to what a role means: the statistics have skewed, bounded margins that shift with size and career stage, while playing style lies in their dependence, including trade-offs such as three-point shooting against drawing fouls. A Gaussian copula models this dependence separately from the margins, and each branch has a prior on its number of roles. Computation is the main obstacle; our first contribution is three algorithms that make the posterior tractable. A mode search restarting from every grouping of roles into branches escapes the local optima of 128 k-means starts. To choose the number of roles, we compute marginal likelihoods by bridge sampling, correcting for the prior constant and label switching, with a rule for which runs to trust. Certified Hermite series exactly recover the dependence a fitted copula implies on the reported scale. In simulations, the posterior recovers the true structure. Our second contribution is the application: on 1,474 NBA player-seasons, the posterior concentrates on six roles in three branches. It predicts the held-out 2025-26 season better than listed positions, nine published clusterings and a latent process mixture, which cannot represent negative dependence. For scouting and player development, we match each young player with similar veterans, whose roles forecast his later role better than his current one. Our algorithms apply to any mixture with grouped components and any Gaussian copula with given margins.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.03168" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.03168" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
