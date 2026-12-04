@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records" />
+<meta name="author" content="Chiranjib Chaudhuri" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Flood design at ungauged rivers is a regional frequency problem: the distribution of annual maxima must be predicted from covariates and short, uneven gauge records. Machine learning usually regresses quantiles fitted at gauges, inheriting their sampling noise, with no guarantee of monotone curves or a predictive distribution for a new river. We train a density neural network on raw records instead. Set-Transformer attention pooling summarizes 85 simulated annual maxima as a set; with 271 catchment descriptors, density heads give the mean, log-scale and skew of a log-Pearson type III distribution and a spread head the between-river spread; a deep ensemble…" />
+<meta name="twitter:description" property="og:description" content="Flood design at ungauged rivers is a regional frequency problem: the distribution of annual maxima must be predicted from covariates and short, uneven gauge records. Machine learning usually regresses quantiles fitted at gauges, inheriting their sampling noise, with no guarantee of monotone curves or a predictive distribution for a new river. We train a density neural network on raw records instead. Set-Transformer attention pooling summarizes 85 simulated annual maxima as a set; with 271 catchment descriptors, density heads give the mean, log-scale and skew of a log-Pearson type III distribution and a spread head the between-river spread; a deep ensemble…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04563.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04563.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-04T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-04T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Chiranjib Chaudhuri"},"dateModified":"2026-12-04T00:00:00+01:00","datePublished":"2026-12-04T00:00:00+01:00","description":"Flood design at ungauged rivers is a regional frequency problem: the distribution of annual maxima must be predicted from covariates and short, uneven gauge records. Machine learning usually regresses quantiles fitted at gauges, inheriting their sampling noise, with no guarantee of monotone curves or a predictive distribution for a new river. We train a density neural network on raw records instead. Set-Transformer attention pooling summarizes 85 simulated annual maxima as a set; with 271 catchment descriptors, density heads give the mean, log-scale and skew of a log-Pearson type III distribution and a spread head the between-river spread; a deep ensemble…","headline":"Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04563.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04563.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Global Design Flood Curves with Uncertainty from a Density Neural Network Trained on Flood Records</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Chiranjib Chaudhuri
+      <span class="sep">&middot;</span>
+      stat.AP, stat.ME, stat.ML
+      <span class="sep">&middot;</span>
+      4 Dec 2026
+    </div>
+  </div><div class="summary-box">Trains a density neural network with random-effects marginal likelihood on flood records to produce uncertainty-aware regional flood design curves.</div><h3>Abstract</h3>
+  <p>Flood design at ungauged rivers is a regional frequency problem: the distribution of annual maxima must be predicted from covariates and short, uneven gauge records. Machine learning usually regresses quantiles fitted at gauges, inheriting their sampling noise, with no guarantee of monotone curves or a predictive distribution for a new river. We train a density neural network on raw records instead. Set-Transformer attention pooling summarizes 85 simulated annual maxima as a set; with 271 catchment descriptors, density heads give the mean, log-scale and skew of a log-Pearson type III distribution and a spread head the between-river spread; a deep ensemble is averaged with boosted trees. Training maximizes a random-effects marginal likelihood that integrates out each river’s offset, enabling training on 1.11 million annual maxima at 27,383 gauges. For any learner so trained, the likelihood reduces to generalized least squares in the Gaussian linear case, the offset variance must be estimated out of fold, the normal update is the best linear unbiased predictor, and the lifetime-risk design flood is bounded above by the predictive curve. At 17,242 gauges with 30 or more years, held out by basin, landscape or climate, with a dissimilarity-dependent spread, the predictive 100-year flood was exceeded in 0.54 to 0.82% of years (nominal 1%), and its quantile score on observed floods was 33 to 41% lower than that of regression of at-site quantiles; the flood for a 10% risk in 50 years was exceeded at 6.5 to 10.7% of rivers (8.6 to 9.6% after five local years). Curves cover 6.67 million reaches.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.04563" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.04563" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

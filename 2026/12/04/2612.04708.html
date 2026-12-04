@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Interrupted time series analysis with quantile regression: A practical guide to evaluating intervention effects across the outcome distribution</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Interrupted time series analysis with quantile regression: A practical guide to evaluating intervention effects across the outcome distribution" />
+<meta name="author" content="Ariel Linden" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Interrupted time series analysis commonly uses linear regression to evaluate intervention-associated changes in the mean, but interventions may also affect other regions of the outcome distribution. This tutorial introduces quantile regression for evaluating changes in the median and other conditional quantiles while accounting for serial dependence. Three approaches are considered: heteroskedasticity- and autocorrelation-consistent (HAC) inference, conditional Cochrane-Orcutt (CO)-type estimation, and Prais-Winsten (PW)-type estimation with autoregressive errors. Two examples using artificial data illustrate the evaluation of a prediabetes management intervention, including model specification, dependence assessment, estimation, graphical presentation, and interpretation. The first compares mean and median estimates under heavy-tailed variation; the…" />
+<meta name="twitter:description" property="og:description" content="Interrupted time series analysis commonly uses linear regression to evaluate intervention-associated changes in the mean, but interventions may also affect other regions of the outcome distribution. This tutorial introduces quantile regression for evaluating changes in the median and other conditional quantiles while accounting for serial dependence. Three approaches are considered: heteroskedasticity- and autocorrelation-consistent (HAC) inference, conditional Cochrane-Orcutt (CO)-type estimation, and Prais-Winsten (PW)-type estimation with autoregressive errors. Two examples using artificial data illustrate the evaluation of a prediabetes management intervention, including model specification, dependence assessment, estimation, graphical presentation, and interpretation. The first compares mean and median estimates under heavy-tailed variation; the…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04708.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04708.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-04T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-04T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Interrupted time series analysis with quantile regression: A practical guide to evaluating intervention effects across the outcome distribution" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ariel Linden"},"dateModified":"2026-12-04T00:00:00+01:00","datePublished":"2026-12-04T00:00:00+01:00","description":"Interrupted time series analysis commonly uses linear regression to evaluate intervention-associated changes in the mean, but interventions may also affect other regions of the outcome distribution. This tutorial introduces quantile regression for evaluating changes in the median and other conditional quantiles while accounting for serial dependence. Three approaches are considered: heteroskedasticity- and autocorrelation-consistent (HAC) inference, conditional Cochrane-Orcutt (CO)-type estimation, and Prais-Winsten (PW)-type estimation with autoregressive errors. Two examples using artificial data illustrate the evaluation of a prediabetes management intervention, including model specification, dependence assessment, estimation, graphical presentation, and interpretation. The first compares mean and median estimates under heavy-tailed variation; the…","headline":"Interrupted time series analysis with quantile regression: A practical guide to evaluating intervention effects across the outcome distribution","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04708.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2612.04708.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Interrupted time series analysis with quantile regression: A practical guide to evaluating intervention effects across the outcome distribution</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Ariel Linden
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP
+      <span class="sep">&middot;</span>
+      4 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces quantile regression methods—HAC, Cochrane-Orcutt, and Prais-Winsten corrections—for evaluating intervention effects across the outcome distribution in interrupted time series analysis.</div><h3>Abstract</h3>
+  <p>Interrupted time series analysis commonly uses linear regression to evaluate intervention-associated changes in the mean, but interventions may also affect other regions of the outcome distribution. This tutorial introduces quantile regression for evaluating changes in the median and other conditional quantiles while accounting for serial dependence. Three approaches are considered: heteroskedasticity- and autocorrelation-consistent (HAC) inference, conditional Cochrane-Orcutt (CO)-type estimation, and Prais-Winsten (PW)-type estimation with autoregressive errors. Two examples using artificial data illustrate the evaluation of a prediabetes management intervention, including model specification, dependence assessment, estimation, graphical presentation, and interpretation. The first compares mean and median estimates under heavy-tailed variation; the second illustrates how examining several quantiles reveals declining variability that a central summary alone would not describe. Supporting simulations compare the approaches across series lengths, dependence structures, innovation distributions, and quantiles. PW- and CO-type estimation generally provided better confidence-interval coverage and fewer false-positive findings than HAC inference under positive autocorrelation, although none performed reliably across all strongly persistent conditions. HAC inference detected intervention effects more frequently, but much of this apparent advantage diminished after accounting for its higher false-positive rate. This tutorial provides practical guidance and illustrates the analyses using the community-contributed Stata programs qreg_hac and qregark.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.04708" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.04708" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

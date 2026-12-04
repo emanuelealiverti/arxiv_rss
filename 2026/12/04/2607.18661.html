@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A triply efficient finite-sample confidence interval for bounded means</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A triply efficient finite-sample confidence interval for bounded means" />
+<meta name="author" content="Jiahao Ming, Aaditya Ramdas, Yi Shen, Ruodu Wang, Ian Waudby-Smith" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Given observations $\mathbf x \in \mathbb R^n_+$, Gaffke defined a statistic $K_n(\mathbf x)$ and conjectured that it is a p-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas proved this conjecture. Given iid data in $[0,1]$, this can be used to derive Gaffke’s confidence interval for their mean. We give a nuanced finite- and large-sample account of Gaffke’s p-value and interval. We first find that Gaffke’s p-value is inadmissible and can be improved. For $n=2$, we construct the unique admissible rule that dominates $K_2$. For $n\ge3$, we construct a symmetric nonincreasing strict dominator, and find an admissible completion…" />
+<meta name="twitter:description" property="og:description" content="Given observations $\mathbf x \in \mathbb R^n_+$, Gaffke defined a statistic $K_n(\mathbf x)$ and conjectured that it is a p-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas proved this conjecture. Given iid data in $[0,1]$, this can be used to derive Gaffke’s confidence interval for their mean. We give a nuanced finite- and large-sample account of Gaffke’s p-value and interval. We first find that Gaffke’s p-value is inadmissible and can be improved. For $n=2$, we construct the unique admissible rule that dominates $K_2$. For $n\ge3$, we construct a symmetric nonincreasing strict dominator, and find an admissible completion…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2607.18661.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2607.18661.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-04T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-04T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A triply efficient finite-sample confidence interval for bounded means" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiahao Ming, Aaditya Ramdas, Yi Shen, Ruodu Wang, Ian Waudby-Smith"},"dateModified":"2026-12-04T00:00:00+01:00","datePublished":"2026-12-04T00:00:00+01:00","description":"Given observations $\\mathbf x \\in \\mathbb R^n_+$, Gaffke defined a statistic $K_n(\\mathbf x)$ and conjectured that it is a p-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas proved this conjecture. Given iid data in $[0,1]$, this can be used to derive Gaffke’s confidence interval for their mean. We give a nuanced finite- and large-sample account of Gaffke’s p-value and interval. We first find that Gaffke’s p-value is inadmissible and can be improved. For $n=2$, we construct the unique admissible rule that dominates $K_2$. For $n\\ge3$, we construct a symmetric nonincreasing strict dominator, and find an admissible completion…","headline":"A triply efficient finite-sample confidence interval for bounded means","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2607.18661.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/04/2607.18661.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A triply efficient finite-sample confidence interval for bounded means</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Jiahao Ming, Aaditya Ramdas, Yi Shen, Ruodu Wang, Ian Waudby-Smith
+      <span class="sep">&middot;</span>
+      stat.ME, stat.TH
+      <span class="sep">&middot;</span>
+      4 Dec 2026
+    </div>
+  </div><div class="summary-box">Refines Gaffke's e-value-based confidence interval for bounded means, proving inadmissibility and establishing asymptotic efficiency in moderate and large deviation regimes.</div><h3>Abstract</h3>
+  <p>Given observations $\mathbf x \in \mathbb R^n_+$, Gaffke defined a statistic $K_n(\mathbf x)$ and conjectured that it is a p-value whenever the inputs are independent e-values. Recently, Vlassis and Thomas proved this conjecture. Given iid data in $[0,1]$, this can be used to derive Gaffke’s confidence interval for their mean. We give a nuanced finite- and large-sample account of Gaffke’s p-value and interval. We first find that Gaffke’s p-value is inadmissible and can be improved. For $n=2$, we construct the unique admissible rule that dominates $K_2$. For $n\ge3$, we construct a symmetric nonincreasing strict dominator, and find an admissible completion mechanism for any merger. Despite its inadmissibility, for iid data with unknown variance $\sigma^2&gt;0$, the equal-tail Gaffke confidence interval $I_n$ is first-order asymptotically efficient (including sharp constants) in three different senses. First, at every fixed confidence level $1-\alpha$, its asymptotic width exactly matches that of the central limit theorem (``Gaussian-efficient’’). Second, it is efficient in the regime where $\alpha \to 0$, $n \to \infty$ such that $\alpha = e^{-o(n)}$ (moderate deviations), and third, when $\log(1/\alpha)/n$ converges to a constant (large deviations). It is the only one we know of with this property. Our simulations also find that, among a variety of bounded-mean intervals and settings, Gaffke’s is always the shortest.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2607.18661" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2607.18661" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
