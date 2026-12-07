@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A Spectral View on Statistical Boosting with Shrunk Optimal Step Lengths</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A Spectral View on Statistical Boosting with Shrunk Optimal Step Lengths" />
+<meta name="author" content="Alexandra Daub, Benjamin Säfken, Elisabeth Bergherr" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Component-wise gradient boosting algorithms are a popular alternative to classical estimation approaches for fitting statistical models. Recently, shrunk optimal step lengths, i.e., step lengths that minimize the loss function in each update, scaled by a small shrinkage factor, have attracted attention, as they ensure balanced updates across the distribution parameters when considering generalized additive models for location, scale and shape (GAMLSS). Although penalized base-learners are at the core of many boosting applications, there are no theoretical results on how they interact with shrunk optimal step lengths. Considering penalized least squares base-learners in $L_2$ boosting, we prove that under certain conditions…" />
+<meta name="twitter:description" property="og:description" content="Component-wise gradient boosting algorithms are a popular alternative to classical estimation approaches for fitting statistical models. Recently, shrunk optimal step lengths, i.e., step lengths that minimize the loss function in each update, scaled by a small shrinkage factor, have attracted attention, as they ensure balanced updates across the distribution parameters when considering generalized additive models for location, scale and shape (GAMLSS). Although penalized base-learners are at the core of many boosting applications, there are no theoretical results on how they interact with shrunk optimal step lengths. Considering penalized least squares base-learners in $L_2$ boosting, we prove that under certain conditions…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2612.07325.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2612.07325.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-07T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-07T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A Spectral View on Statistical Boosting with Shrunk Optimal Step Lengths" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Alexandra Daub, Benjamin Säfken, Elisabeth Bergherr"},"dateModified":"2026-12-07T00:00:00+01:00","datePublished":"2026-12-07T00:00:00+01:00","description":"Component-wise gradient boosting algorithms are a popular alternative to classical estimation approaches for fitting statistical models. Recently, shrunk optimal step lengths, i.e., step lengths that minimize the loss function in each update, scaled by a small shrinkage factor, have attracted attention, as they ensure balanced updates across the distribution parameters when considering generalized additive models for location, scale and shape (GAMLSS). Although penalized base-learners are at the core of many boosting applications, there are no theoretical results on how they interact with shrunk optimal step lengths. Considering penalized least squares base-learners in $L_2$ boosting, we prove that under certain conditions…","headline":"A Spectral View on Statistical Boosting with Shrunk Optimal Step Lengths","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2612.07325.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2612.07325.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A Spectral View on Statistical Boosting with Shrunk Optimal Step Lengths</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Alexandra Daub, Benjamin Säfken, Elisabeth Bergherr
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      7 Dec 2026
+    </div>
+  </div><div class="summary-box">Derives theoretical properties of shrunk optimal step lengths in L2 boosting with penalized base-learners, supporting balanced GAMLSS estimation.</div><h3>Abstract</h3>
+  <p>Component-wise gradient boosting algorithms are a popular alternative to classical estimation approaches for fitting statistical models. Recently, shrunk optimal step lengths, i.e., step lengths that minimize the loss function in each update, scaled by a small shrinkage factor, have attracted attention, as they ensure balanced updates across the distribution parameters when considering generalized additive models for location, scale and shape (GAMLSS). Although penalized base-learners are at the core of many boosting applications, there are no theoretical results on how they interact with shrunk optimal step lengths. Considering penalized least squares base-learners in $L_2$ boosting, we prove that under certain conditions the optimal step length increases linearly in the penalty parameter of the base-learner and derive a cone-shaped corridor that contains the optimal step length in the general case. Our derivation is based on the generalized singular value decomposition of the base-learner’s design and penalty matrices. Furthermore, we show that shrunk optimal step lengths and conventional fixed step lengths differ in how the stopping iteration and the weakness of boosting updates change with the penalty parameter, while they yield approximately the same model under certain conditions. Based on simulated and real-world data, we illustrate these results empirically and discuss which effect types and base-learner specifications satisfy the theoretical conditions. Our results thus lay the theoretical groundwork for balanced boosting of GAMLSS with penalized base-learners and offer insights on whether shrunk optimal step lengths can also benefit models with a single distribution parameter.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.07325" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.07325" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

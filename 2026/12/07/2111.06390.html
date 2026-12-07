@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A Design Calculus for $\delta$-margin Majority Voting: Quality, Cost, and Payment</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A Design Calculus for $\delta$-margin Majority Voting: Quality, Cost, and Payment" />
+<meta name="author" content="Margarita Boyarskaya, Panos Ipeirotis" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In high-stakes applications such as fraud detection, medical diagnostics, and content moderation, practitioners aggregate noisy votes to control decision quality. One scheme, $\delta$-margin majority voting, collects votes sequentially until one label leads by a threshold $\delta$, spending more effort on harder items. Although simple to run, its design in practice is often heuristic: operators pick $\delta$, staff a pool, and observe accuracy and cost only after the fact. This paper develops a Design Calculus for $\delta$-margin voting in two modes. In design mode, closed-form expressions from an absorbing Markov chain map a threshold $\delta$ and a worker-accuracy estimate to consensus…" />
+<meta name="twitter:description" property="og:description" content="In high-stakes applications such as fraud detection, medical diagnostics, and content moderation, practitioners aggregate noisy votes to control decision quality. One scheme, $\delta$-margin majority voting, collects votes sequentially until one label leads by a threshold $\delta$, spending more effort on harder items. Although simple to run, its design in practice is often heuristic: operators pick $\delta$, staff a pool, and observe accuracy and cost only after the fact. This paper develops a Design Calculus for $\delta$-margin voting in two modes. In design mode, closed-form expressions from an absorbing Markov chain map a threshold $\delta$ and a worker-accuracy estimate to consensus…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2111.06390.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2111.06390.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-07T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-07T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A Design Calculus for $\delta$-margin Majority Voting: Quality, Cost, and Payment" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Margarita Boyarskaya, Panos Ipeirotis"},"dateModified":"2026-12-07T00:00:00+01:00","datePublished":"2026-12-07T00:00:00+01:00","description":"In high-stakes applications such as fraud detection, medical diagnostics, and content moderation, practitioners aggregate noisy votes to control decision quality. One scheme, $\\delta$-margin majority voting, collects votes sequentially until one label leads by a threshold $\\delta$, spending more effort on harder items. Although simple to run, its design in practice is often heuristic: operators pick $\\delta$, staff a pool, and observe accuracy and cost only after the fact. This paper develops a Design Calculus for $\\delta$-margin voting in two modes. In design mode, closed-form expressions from an absorbing Markov chain map a threshold $\\delta$ and a worker-accuracy estimate to consensus…","headline":"A Design Calculus for $\\delta$-margin Majority Voting: Quality, Cost, and Payment","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2111.06390.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/07/2111.06390.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A Design Calculus for $\delta$-margin Majority Voting: Quality, Cost, and Payment</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Margarita Boyarskaya, Panos Ipeirotis
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      7 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>In high-stakes applications such as fraud detection, medical diagnostics, and content moderation, practitioners aggregate noisy votes to control decision quality. One scheme, $\delta$-margin majority voting, collects votes sequentially until one label leads by a threshold $\delta$, spending more effort on harder items. Although simple to run, its design in practice is often heuristic: operators pick $\delta$, staff a pool, and observe accuracy and cost only after the fact. This paper develops a Design Calculus for $\delta$-margin voting in two modes. In design mode, closed-form expressions from an absorbing Markov chain map a threshold $\delta$ and a worker-accuracy estimate to consensus accuracy, the mean, variance, and probability mass function of the stopping time. In monitoring mode, a Bayesian extension with a $\mathrm{Beta}(k,1)$ prior yields per-item posteriors for consensus correctness and remaining cost as votes arrive. Cost-calibration results give the threshold and per-vote payment that equalize quality and expected cost across pools of different accuracies. Both modes run on a routine calibration set, requiring no pilot over candidate thresholds. We validate the framework on 42,000 labels from a bank’s anti-money-laundering (AML) alert review, in which two disjoint groups of 21 junior and 21 senior investigators each labeled the same 1,000 adjudicated alerts, with the Bluebirds benchmark as a contrast. On the AML data, the calculus answers the operator’s design questions directly from theory (which threshold meets a 98% target, and which pool is cheaper there), and monitoring estimates track empirical correctness across terminal vote states. The underlying mathematics is classical; the contribution is the operational packaging and an empirical demonstration that it is calibrated on professional labels.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2111.06390" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2111.06390" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
