@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Calibrated p-values for Bayesian Hybrid Randomized Control Trials with Historical Control Borrowing: Implications for handling multiple endpoints and error control</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Calibrated p-values for Bayesian Hybrid Randomized Control Trials with Historical Control Borrowing: Implications for handling multiple endpoints and error control" />
+<meta name="author" content="David I. Ohlssen , Andrew Bean , Björn Bornkamp" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Bayesian methods that borrow external information are increasingly used to improve clinical trial efficiency, particularly via hybrid randomized designs that incorporate historical data for the control arm while preserving randomization. A practical challenge is integrating a Bayesian primary analysis with frequentist testing of secondary endpoints under multiplicity control. We propose a p-value-based framework for Bayesian analyses with informative priors on the placebo component and weakly or non-informative priors for treatment. We study two calibrated constructions: (i) a Box-style prior-predictive p-value that compares the observed treatment statistic to its predictive distribution under the null implied by the placebo model, and (ii)…" />
+<meta name="twitter:description" property="og:description" content="Bayesian methods that borrow external information are increasingly used to improve clinical trial efficiency, particularly via hybrid randomized designs that incorporate historical data for the control arm while preserving randomization. A practical challenge is integrating a Bayesian primary analysis with frequentist testing of secondary endpoints under multiplicity control. We propose a p-value-based framework for Bayesian analyses with informative priors on the placebo component and weakly or non-informative priors for treatment. We study two calibrated constructions: (i) a Box-style prior-predictive p-value that compares the observed treatment statistic to its predictive distribution under the null implied by the placebo model, and (ii)…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13241.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13241.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Calibrated p-values for Bayesian Hybrid Randomized Control Trials with Historical Control Borrowing: Implications for handling multiple endpoints and error control" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"David I. Ohlssen , Andrew Bean , Björn Bornkamp"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"Bayesian methods that borrow external information are increasingly used to improve clinical trial efficiency, particularly via hybrid randomized designs that incorporate historical data for the control arm while preserving randomization. A practical challenge is integrating a Bayesian primary analysis with frequentist testing of secondary endpoints under multiplicity control. We propose a p-value-based framework for Bayesian analyses with informative priors on the placebo component and weakly or non-informative priors for treatment. We study two calibrated constructions: (i) a Box-style prior-predictive p-value that compares the observed treatment statistic to its predictive distribution under the null implied by the placebo model, and (ii)…","headline":"Calibrated p-values for Bayesian Hybrid Randomized Control Trials with Historical Control Borrowing: Implications for handling multiple endpoints and error control","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13241.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13241.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Calibrated p-values for Bayesian Hybrid Randomized Control Trials with Historical Control Borrowing: Implications for handling multiple endpoints and error control</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      David I. Ohlssen , Andrew Bean , Björn Bornkamp
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes calibrated Bayesian p-values for hybrid randomized trials with historical control borrowing, enabling multiplicity-controlled frequentist testing of endpoints.</div><h3>Abstract</h3>
+  <p>Bayesian methods that borrow external information are increasingly used to improve clinical trial efficiency, particularly via hybrid randomized designs that incorporate historical data for the control arm while preserving randomization. A practical challenge is integrating a Bayesian primary analysis with frequentist testing of secondary endpoints under multiplicity control. We propose a p-value-based framework for Bayesian analyses with informative priors on the placebo component and weakly or non-informative priors for treatment. We study two calibrated constructions: (i) a Box-style prior-predictive p-value that compares the observed treatment statistic to its predictive distribution under the null implied by the placebo model, and (ii) the Marshall-Spiegelhalter conflict p-value defined as the posterior probability that the treatment effect does not exceed the placebo effect. The conflict p-value aligns naturally with Bayesian success criteria expressed as posterior probabilities of benefit. Both p-values condition on the external information, being calibrated under a null defined by the Bayesian model, including the informative control prior, rather than a purely frequentist null. Using directed acyclic graphs, we show how both approaches generalize to arbitrary Bayesian models, including hierarchical and longitudinal structures. Simulations in a longitudinal repeated-measures setting with staggered follow-up and historical placebo borrowing evaluate null calibration, dependence on nuisance-parameter sharing, and operating characteristics relevant to confirmatory use. As these p-values are approximately uniform under this null, they can be combined with frequentist p-values in standard gatekeeping procedures across multiple endpoints. The resulting testing strategy remains consistent with the Bayesian analysis, as the external control information enters through the agreed prior.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.13241" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.13241" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

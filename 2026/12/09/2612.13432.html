@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>From theoretical to practical identifiability in autoregressive state-space models</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="From theoretical to practical identifiability in autoregressive state-space models" />
+<meta name="author" content="Julien Gibaud, Frédéric Barraquand" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Discrete-time stochastic state-space models are commonly used to represent imperfectly observed dynamics, such as those of population sizes or animal movement trajectories. However, several studies have reported estimation issues when fitting state-space models to simulated or real data, even in the simplest models and for substantial sample sizes. Formal identifiability analyses suggest theoretical identifiability for most parameters instead. In this paper, we investigate this apparent paradox. We focus on univariate and two-dimensional linear autoregressive models of order one, observed with gaussian error. While both models are theoretically identifiable almost everywhere in the parameter space, we show through simulation studies and…" />
+<meta name="twitter:description" property="og:description" content="Discrete-time stochastic state-space models are commonly used to represent imperfectly observed dynamics, such as those of population sizes or animal movement trajectories. However, several studies have reported estimation issues when fitting state-space models to simulated or real data, even in the simplest models and for substantial sample sizes. Formal identifiability analyses suggest theoretical identifiability for most parameters instead. In this paper, we investigate this apparent paradox. We focus on univariate and two-dimensional linear autoregressive models of order one, observed with gaussian error. While both models are theoretically identifiable almost everywhere in the parameter space, we show through simulation studies and…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13432.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13432.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="From theoretical to practical identifiability in autoregressive state-space models" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Julien Gibaud, Frédéric Barraquand"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"Discrete-time stochastic state-space models are commonly used to represent imperfectly observed dynamics, such as those of population sizes or animal movement trajectories. However, several studies have reported estimation issues when fitting state-space models to simulated or real data, even in the simplest models and for substantial sample sizes. Formal identifiability analyses suggest theoretical identifiability for most parameters instead. In this paper, we investigate this apparent paradox. We focus on univariate and two-dimensional linear autoregressive models of order one, observed with gaussian error. While both models are theoretically identifiable almost everywhere in the parameter space, we show through simulation studies and…","headline":"From theoretical to practical identifiability in autoregressive state-space models","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13432.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.13432.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>From theoretical to practical identifiability in autoregressive state-space models</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Julien Gibaud, Frédéric Barraquand
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><div class="summary-box">Shows practical non-identifiability at specific parameter points in linear autoregressive state-space models, and that transient dynamics improve estimation.</div><h3>Abstract</h3>
+  <p>Discrete-time stochastic state-space models are commonly used to represent imperfectly observed dynamics, such as those of population sizes or animal movement trajectories. However, several studies have reported estimation issues when fitting state-space models to simulated or real data, even in the simplest models and for substantial sample sizes. Formal identifiability analyses suggest theoretical identifiability for most parameters instead. In this paper, we investigate this apparent paradox. We focus on univariate and two-dimensional linear autoregressive models of order one, observed with gaussian error. While both models are theoretically identifiable almost everywhere in the parameter space, we show through simulation studies and formal identifiability evaluation that parameter estimation remains impossible at specific points in parameter space under stationary settings, which then generates practical non-identifiability around these points as observed by previous studies. But the situation is less dire than suggested by the stationary regime: we show that time series including a transient phase help parameter estimation, in particular for these problematic points in parameter space. We motivate these models by a population dynamics case study of counts of two ungulate species in the Central Italian Alps, which include, as do many ecological surveys, a transient phase at the start of the observed dynamics and potential interaction between species.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.13432" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.13432" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

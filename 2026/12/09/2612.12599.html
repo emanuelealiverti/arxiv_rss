@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Temporal disaggregation of climate variables using affine processes under time-average constraints</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Temporal disaggregation of climate variables using affine processes under time-average constraints" />
+<meta name="author" content="Marouane Battach, Thomas Deschatre, Pierre Gruet, Sven Karbach" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="We propose an algorithm to simulate a $d$-dimensional affine process on a discrete time grid of $l$ points, conditionally on the past and on the average of the process over the grid, a setting that arises in the temporal downscaling of climate model output. The dimension of the problem reduces from $d \times l$ to $d$ by simulating the process iteratively from one time step to the next, updating the average constraint at each step. The conditional density of the random variable to be simulated at each time step is proportional to the transition density of the affine process; the…" />
+<meta name="twitter:description" property="og:description" content="We propose an algorithm to simulate a $d$-dimensional affine process on a discrete time grid of $l$ points, conditionally on the past and on the average of the process over the grid, a setting that arises in the temporal downscaling of climate model output. The dimension of the problem reduces from $d \times l$ to $d$ by simulating the process iteratively from one time step to the next, updating the average constraint at each step. The conditional density of the random variable to be simulated at each time step is proportional to the transition density of the affine process; the…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12599.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12599.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Temporal disaggregation of climate variables using affine processes under time-average constraints" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Marouane Battach, Thomas Deschatre, Pierre Gruet, Sven Karbach"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"We propose an algorithm to simulate a $d$-dimensional affine process on a discrete time grid of $l$ points, conditionally on the past and on the average of the process over the grid, a setting that arises in the temporal downscaling of climate model output. The dimension of the problem reduces from $d \\times l$ to $d$ by simulating the process iteratively from one time step to the next, updating the average constraint at each step. The conditional density of the random variable to be simulated at each time step is proportional to the transition density of the affine process; the…","headline":"Temporal disaggregation of climate variables using affine processes under time-average constraints","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12599.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12599.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Temporal disaggregation of climate variables using affine processes under time-average constraints</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Marouane Battach, Thomas Deschatre, Pierre Gruet, Sven Karbach
+      <span class="sep">&middot;</span>
+      stat.AP, stat.OT
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>We propose an algorithm to simulate a $d$-dimensional affine process on a discrete time grid of $l$ points, conditionally on the past and on the average of the process over the grid, a setting that arises in the temporal downscaling of climate model output. The dimension of the problem reduces from $d \times l$ to $d$ by simulating the process iteratively from one time step to the next, updating the average constraint at each step. The conditional density of the random variable to be simulated at each time step is proportional to the transition density of the affine process; the Fourier transform of the ratio between these two densities satisfies a simple recursion in the affine case. This yields an exact rejection sampling algorithm (up to the numerical inversion of the Fourier transform) and an importance sampling algorithm. We apply the method to the hourly downscaling of temperature and wind speed in Clermont-Ferrand, France. Compared with a $K$-nearest-neighbours (analogue) algorithm, the affine models improve the hourly distributions of the wind speed and of the resulting wind power production, a non-linear function of both variables. The method mitigates two limitations of the analogue approach: unrealistic transitions between consecutive days, and, under non-stationarity as in climate projections, the repeated use of the same daily cycles.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.12599" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.12599" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

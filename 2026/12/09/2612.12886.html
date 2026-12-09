@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Flexible Bayesian hazard rate modelling with functional form checking using diffusion processes</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Flexible Bayesian hazard rate modelling with functional form checking using diffusion processes" />
+<meta name="author" content="Jimmy Huy Tran, Axel Gandy, Tore Selland Kleppe, Jan Terje Kval{\o}y" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In many time-to-event data applications, the functional form of the hazard function is of interest. For parametric survival models, biased estimates could occur if the hazard function itself is misspecified. In this paper, a flexible Bayesian survival model is proposed using a diffusion prior. More specifically, a piecewise constant hazard, one of the traditional parametric assumptions of the hazard, is considered in combination with a discretised diffusion prior. Given a prior belief of the family of hazard functions and the underlying distribution of the time-to-event, the log-hazard between two consecutive time knots is assumed to be the sum of the…" />
+<meta name="twitter:description" property="og:description" content="In many time-to-event data applications, the functional form of the hazard function is of interest. For parametric survival models, biased estimates could occur if the hazard function itself is misspecified. In this paper, a flexible Bayesian survival model is proposed using a diffusion prior. More specifically, a piecewise constant hazard, one of the traditional parametric assumptions of the hazard, is considered in combination with a discretised diffusion prior. Given a prior belief of the family of hazard functions and the underlying distribution of the time-to-event, the log-hazard between two consecutive time knots is assumed to be the sum of the…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12886.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12886.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Flexible Bayesian hazard rate modelling with functional form checking using diffusion processes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jimmy Huy Tran, Axel Gandy, Tore Selland Kleppe, Jan Terje Kval{\\o}y"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"In many time-to-event data applications, the functional form of the hazard function is of interest. For parametric survival models, biased estimates could occur if the hazard function itself is misspecified. In this paper, a flexible Bayesian survival model is proposed using a diffusion prior. More specifically, a piecewise constant hazard, one of the traditional parametric assumptions of the hazard, is considered in combination with a discretised diffusion prior. Given a prior belief of the family of hazard functions and the underlying distribution of the time-to-event, the log-hazard between two consecutive time knots is assumed to be the sum of the…","headline":"Flexible Bayesian hazard rate modelling with functional form checking using diffusion processes","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12886.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12886.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Flexible Bayesian hazard rate modelling with functional form checking using diffusion processes</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Jimmy Huy Tran, Axel Gandy, Tore Selland Kleppe, Jan Terje Kval{\o}y
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP, stat.CO
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>In many time-to-event data applications, the functional form of the hazard function is of interest. For parametric survival models, biased estimates could occur if the hazard function itself is misspecified. In this paper, a flexible Bayesian survival model is proposed using a diffusion prior. More specifically, a piecewise constant hazard, one of the traditional parametric assumptions of the hazard, is considered in combination with a discretised diffusion prior. Given a prior belief of the family of hazard functions and the underlying distribution of the time-to-event, the log-hazard between two consecutive time knots is assumed to be the sum of the log-hazard prior belief evaluated at a time between the knots and the discretised diffusion. Thus, the diffusion is employed as a noise process to adjust the corresponding hazard function from the prior belief if this is informed by the data, leading to a flexible Bayesian survival model with a summary parameter that can be used as an indicator of deviation from prior hazard belief.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.12886" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.12886" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

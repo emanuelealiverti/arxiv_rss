@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Estimating Product-Specific Information in Online Reviews: Inference and Application to Digital Games</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Estimating Product-Specific Information in Online Reviews: Inference and Application to Digital Games" />
+<meta name="author" content="Jiaqi Fan, Paromita Dubey, Gourab Mukherjee, Qiujie Qiu" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Online reviews play a significant role in the marketplace for goods and services, but audience reactions do not always reflect how much information a review contains about a product. We shift the focus from audience reactions to how much a review reveals the identity of the product it describes. We analyze $1.5$ million English-language digital game reviews posted on Steam between $2015$ and $2024$. The reviews cover ten focal games and five genre groups comprising 90 additional games. We measure product specificity using an entropy-loss-based predictive information criterion. Using cross-fitting, we estimate aggregate predictive information and group averages, and use…" />
+<meta name="twitter:description" property="og:description" content="Online reviews play a significant role in the marketplace for goods and services, but audience reactions do not always reflect how much information a review contains about a product. We shift the focus from audience reactions to how much a review reveals the identity of the product it describes. We analyze $1.5$ million English-language digital game reviews posted on Steam between $2015$ and $2024$. The reviews cover ten focal games and five genre groups comprising 90 additional games. We measure product specificity using an entropy-loss-based predictive information criterion. Using cross-fitting, we estimate aggregate predictive information and group averages, and use…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12888.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12888.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Estimating Product-Specific Information in Online Reviews: Inference and Application to Digital Games" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jiaqi Fan, Paromita Dubey, Gourab Mukherjee, Qiujie Qiu"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"Online reviews play a significant role in the marketplace for goods and services, but audience reactions do not always reflect how much information a review contains about a product. We shift the focus from audience reactions to how much a review reveals the identity of the product it describes. We analyze $1.5$ million English-language digital game reviews posted on Steam between $2015$ and $2024$. The reviews cover ten focal games and five genre groups comprising 90 additional games. We measure product specificity using an entropy-loss-based predictive information criterion. Using cross-fitting, we estimate aggregate predictive information and group averages, and use…","headline":"Estimating Product-Specific Information in Online Reviews: Inference and Application to Digital Games","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12888.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12888.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Estimating Product-Specific Information in Online Reviews: Inference and Application to Digital Games</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Jiaqi Fan, Paromita Dubey, Gourab Mukherjee, Qiujie Qiu
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><div class="summary-box">Measures product specificity in Steam game reviews using an entropy-based predictive information criterion, with cross-fitting and two-stage standard error inference.</div><h3>Abstract</h3>
+  <p>Online reviews play a significant role in the marketplace for goods and services, but audience reactions do not always reflect how much information a review contains about a product. We shift the focus from audience reactions to how much a review reveals the identity of the product it describes. We analyze $1.5$ million English-language digital game reviews posted on Steam between $2015$ and $2024$. The reviews cover ten focal games and five genre groups comprising 90 additional games. We measure product specificity using an entropy-loss-based predictive information criterion. Using cross-fitting, we estimate aggregate predictive information and group averages, and use regression analysis to examine how review characteristics relate to specificity scores. A multinomial logistic classifier shows that review text increases product specificity by an average of $0.833$ bits per review, a $21.3$\% reduction in entropy loss. Product-specific information increases substantially with review length. For the focal games, average review length declined over time, lowering unadjusted specificity across years; however, after controlling for review length, specificity increased over time. We also find that reviews with more helpful or funny votes tend to have higher specificity scores. Finally, within a two-stage inference framework, we derive standard errors for these estimates. We show that uncertainty from fitting the multinomial logistic classifier has a negligible effect on the large-sample standard error of the overall mean score but can contribute to the standard errors of subgroup means and regression coefficients.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.12888" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.12888" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

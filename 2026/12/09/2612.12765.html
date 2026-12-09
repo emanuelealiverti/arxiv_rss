@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>FreeWaySim: A Macroscopic Simulation Tool for Both First- and Second-Order Traffic Flow Modeling</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="FreeWaySim: A Macroscopic Simulation Tool for Both First- and Second-Order Traffic Flow Modeling" />
+<meta name="author" content="Nazmul Haque" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Macroscopic traffic flow models are the usual basis for evaluating freeway management strategies and the first order Cell Transmission Model (CTM) and the second order METANET are the two most widely used. The existing software, however, will only run one model at a time so to compare them you need to have separate descriptions of the same freeway. This paper presents FreeWaySim, a Python tool with a GUI which allows one freeway description to be run with either model. Ramp controllers, incidents, performance measures, diagnostics, field data comparison and automatic METANET calibration are all shared. The CTM reproduces the CTMSIM…" />
+<meta name="twitter:description" property="og:description" content="Macroscopic traffic flow models are the usual basis for evaluating freeway management strategies and the first order Cell Transmission Model (CTM) and the second order METANET are the two most widely used. The existing software, however, will only run one model at a time so to compare them you need to have separate descriptions of the same freeway. This paper presents FreeWaySim, a Python tool with a GUI which allows one freeway description to be run with either model. Ramp controllers, incidents, performance measures, diagnostics, field data comparison and automatic METANET calibration are all shared. The CTM reproduces the CTMSIM…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12765.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12765.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-09T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-09T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="FreeWaySim: A Macroscopic Simulation Tool for Both First- and Second-Order Traffic Flow Modeling" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Nazmul Haque"},"dateModified":"2026-12-09T00:00:00+01:00","datePublished":"2026-12-09T00:00:00+01:00","description":"Macroscopic traffic flow models are the usual basis for evaluating freeway management strategies and the first order Cell Transmission Model (CTM) and the second order METANET are the two most widely used. The existing software, however, will only run one model at a time so to compare them you need to have separate descriptions of the same freeway. This paper presents FreeWaySim, a Python tool with a GUI which allows one freeway description to be run with either model. Ramp controllers, incidents, performance measures, diagnostics, field data comparison and automatic METANET calibration are all shared. The CTM reproduces the CTMSIM…","headline":"FreeWaySim: A Macroscopic Simulation Tool for Both First- and Second-Order Traffic Flow Modeling","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12765.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/09/2612.12765.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>FreeWaySim: A Macroscopic Simulation Tool for Both First- and Second-Order Traffic Flow Modeling</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Nazmul Haque
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      9 Dec 2026
+    </div>
+  </div><div class="summary-box">Presents FreeWaySim, a Python GUI tool for running and comparing CTM and METANET macroscopic traffic flow models on shared freeway descriptions.</div><h3>Abstract</h3>
+  <p>Macroscopic traffic flow models are the usual basis for evaluating freeway management strategies and the first order Cell Transmission Model (CTM) and the second order METANET are the two most widely used. The existing software, however, will only run one model at a time so to compare them you need to have separate descriptions of the same freeway. This paper presents FreeWaySim, a Python tool with a GUI which allows one freeway description to be run with either model. Ramp controllers, incidents, performance measures, diagnostics, field data comparison and automatic METANET calibration are all shared. The CTM reproduces the CTMSIM to machine precision. METANET uses the standard formulation with the merging, lane drop and speed limit terms and matches an independent implementation to about 10^-15. All 30 of the benchmark checks against traffic flow theory pass. On a hypothetical 10 mile corridor with a lane drop and nine ramps, identical inputs led to materially different results. METANET predicted 21% less delay, a 26% reduction in evening peak travel time, shorter queues and a 6% capacity drop which the CTM is unable to reproduce. The models agreed on the direction of the ramp metering and incident effects but the magnitudes differed by a factor of three to four. A single parameter change could move METANET’s delay from -41% to +143%, a range wider than the gap between the two models. Calibration therefore matters far more than model choice and having a shared tool makes the model dependence visible before it ever gets to the point of making a decision.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.12765" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.12765" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
