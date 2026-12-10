@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Multifidelity Quasi-Monte Carlo Methods</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Multifidelity Quasi-Monte Carlo Methods" />
+<meta name="author" content="Nicole Aretz, Michael B. Giles, Frances Y. Kuo, Dirk Nuyens, Karen Willcox" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="This paper introduces the multifidelity Quasi-Monte Carlo (MFQMC) method and develops its theoretical foundation. Multifidelity methods leverage the correlation of a fixed high-fidelity model with cheaper low-fidelity models to improve the accuracy (respectively, cost) of estimating high-fidelity statistics, compared to single-fidelity approaches for the same computational budget (respectively, target accuracy). The MFQMC method replaces the sample points in a multifidelity Monte Carlo (MFMC) estimator (Ng and Willcox, 2014) by randomly shifted embedded lattice rules (Cools, Kuo, and Nuyens, 2006) to obtain an unbiased estimator of the high-fidelity expectation. For a root mean-square error demand of $\varepsilon&gt;0$, the MFQMC estimator has…" />
+<meta name="twitter:description" property="og:description" content="This paper introduces the multifidelity Quasi-Monte Carlo (MFQMC) method and develops its theoretical foundation. Multifidelity methods leverage the correlation of a fixed high-fidelity model with cheaper low-fidelity models to improve the accuracy (respectively, cost) of estimating high-fidelity statistics, compared to single-fidelity approaches for the same computational budget (respectively, target accuracy). The MFQMC method replaces the sample points in a multifidelity Monte Carlo (MFMC) estimator (Ng and Willcox, 2014) by randomly shifted embedded lattice rules (Cools, Kuo, and Nuyens, 2006) to obtain an unbiased estimator of the high-fidelity expectation. For a root mean-square error demand of $\varepsilon&gt;0$, the MFQMC estimator has…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.13726.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.13726.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-10T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-10T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Multifidelity Quasi-Monte Carlo Methods" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Nicole Aretz, Michael B. Giles, Frances Y. Kuo, Dirk Nuyens, Karen Willcox"},"dateModified":"2026-12-10T00:00:00+01:00","datePublished":"2026-12-10T00:00:00+01:00","description":"This paper introduces the multifidelity Quasi-Monte Carlo (MFQMC) method and develops its theoretical foundation. Multifidelity methods leverage the correlation of a fixed high-fidelity model with cheaper low-fidelity models to improve the accuracy (respectively, cost) of estimating high-fidelity statistics, compared to single-fidelity approaches for the same computational budget (respectively, target accuracy). The MFQMC method replaces the sample points in a multifidelity Monte Carlo (MFMC) estimator (Ng and Willcox, 2014) by randomly shifted embedded lattice rules (Cools, Kuo, and Nuyens, 2006) to obtain an unbiased estimator of the high-fidelity expectation. For a root mean-square error demand of $\\varepsilon\u0026gt;0$, the MFQMC estimator has…","headline":"Multifidelity Quasi-Monte Carlo Methods","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.13726.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.13726.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Multifidelity Quasi-Monte Carlo Methods</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Nicole Aretz, Michael B. Giles, Frances Y. Kuo, Dirk Nuyens, Karen Willcox
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      10 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces multifidelity quasi-Monte Carlo using randomly shifted lattice rules, achieving near O(ε^-1) cost for unbiased high-fidelity expectation estimates.</div><h3>Abstract</h3>
+  <p>This paper introduces the multifidelity Quasi-Monte Carlo (MFQMC) method and develops its theoretical foundation. Multifidelity methods leverage the correlation of a fixed high-fidelity model with cheaper low-fidelity models to improve the accuracy (respectively, cost) of estimating high-fidelity statistics, compared to single-fidelity approaches for the same computational budget (respectively, target accuracy). The MFQMC method replaces the sample points in a multifidelity Monte Carlo (MFMC) estimator (Ng and Willcox, 2014) by randomly shifted embedded lattice rules (Cools, Kuo, and Nuyens, 2006) to obtain an unbiased estimator of the high-fidelity expectation. For a root mean-square error demand of $\varepsilon&gt;0$, the MFQMC estimator has a sampling cost of nearly $O(\varepsilon^{-1})$, which is provably better than the corresponding cost of $O(\varepsilon^{-2})$ for MFMC. The paper proposes a model selection algorithm using pilot samples to choose a combination of models which minimizes the theoretical error bound and total cost, based on the theoretically derived optimal sample size for each model in the multifidelity ensemble. The MFQMC algorithm then adaptively increases the number of samples for the chosen models until a desired error or budget threshold is met. We compare the performance of the MC, QMC, MFMC, and MFQMC methods in estimating the expected ten-year change in the ice volume above floatation of Pine Island Glacier under uncertainties in the basal friction field.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.13726" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.13726" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

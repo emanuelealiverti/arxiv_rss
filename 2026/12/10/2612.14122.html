@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Language models for life course prediction</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Language models for life course prediction" />
+<meta name="author" content="Varun Satish, Flavio Hafner, Sayash Kapoor, Malte Lüken, Lydia T. Liu, Tiffany Liu, Juan C. Perdomo, Benedikt Stroebl, Keyon Vafa, Mark D. Verhagen, Matthew J. Salganik" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Given some information about a person and their environment over time, how well can we predict future outcomes? The conventional approach to predicting life outcomes involves training linear or tree-based models with life course data represented as a rectangle of numbers. However, this approach often requires simplifying the available data and does not take advantage of recent developments in machine learning. In this paper, we develop a new approach that uses large language models as foundation models for life outcome prediction. We evaluate this approach in the Predicting Fertility Data Challenge (PreFer). PreFer is an attractive setting because it provides…" />
+<meta name="twitter:description" property="og:description" content="Given some information about a person and their environment over time, how well can we predict future outcomes? The conventional approach to predicting life outcomes involves training linear or tree-based models with life course data represented as a rectangle of numbers. However, this approach often requires simplifying the available data and does not take advantage of recent developments in machine learning. In this paper, we develop a new approach that uses large language models as foundation models for life outcome prediction. We evaluate this approach in the Predicting Fertility Data Challenge (PreFer). PreFer is an attractive setting because it provides…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14122.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14122.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-10T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-10T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Language models for life course prediction" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Varun Satish, Flavio Hafner, Sayash Kapoor, Malte Lüken, Lydia T. Liu, Tiffany Liu, Juan C. Perdomo, Benedikt Stroebl, Keyon Vafa, Mark D. Verhagen, Matthew J. Salganik"},"dateModified":"2026-12-10T00:00:00+01:00","datePublished":"2026-12-10T00:00:00+01:00","description":"Given some information about a person and their environment over time, how well can we predict future outcomes? The conventional approach to predicting life outcomes involves training linear or tree-based models with life course data represented as a rectangle of numbers. However, this approach often requires simplifying the available data and does not take advantage of recent developments in machine learning. In this paper, we develop a new approach that uses large language models as foundation models for life outcome prediction. We evaluate this approach in the Predicting Fertility Data Challenge (PreFer). PreFer is an attractive setting because it provides…","headline":"Language models for life course prediction","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14122.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14122.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Language models for life course prediction</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Varun Satish, Flavio Hafner, Sayash Kapoor, Malte Lüken, Lydia T. Liu, Tiffany Liu, Juan C. Perdomo, Benedikt Stroebl, Keyon Vafa, Mark D. Verhagen, Matthew J. Salganik
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      10 Dec 2026
+    </div>
+  </div><div class="summary-box">Fine-tunes a large language model on textualized longitudinal Dutch registry data to predict fertility outcomes, outperforming a boosted-tree baseline.</div><h3>Abstract</h3>
+  <p>Given some information about a person and their environment over time, how well can we predict future outcomes? The conventional approach to predicting life outcomes involves training linear or tree-based models with life course data represented as a rectangle of numbers. However, this approach often requires simplifying the available data and does not take advantage of recent developments in machine learning. In this paper, we develop a new approach that uses large language models as foundation models for life outcome prediction. We evaluate this approach in the Predicting Fertility Data Challenge (PreFer). PreFer is an attractive setting because it provides a scientifically important, externally defined task; third-party evaluation against strong baselines; and an unusually rich dataset. During PreFer, we converted multi-domain, longitudinal, and population-scale life trajectory data from the Dutch Population Registry into textual “books of life” for millions of people. Then we fine-tuned an open-weight large language model (LLM) on these books in order to predict the PreFer target outcome (whether the person had a child between 2021 and 2023). We found that our book of life + LLM approach generated predictions more accurate than a simple baseline (boosted decision tree trained on age and sex). Further, a hybrid approach that included traditional supervised learning achieved the second-highest F1 score in PreFer. Our work during PreFer represents some first steps in developing the book of life + LLM approach, and it creates many open questions.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.14122" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.14122" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

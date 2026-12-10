@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys" />
+<meta name="author" content="Siu-Ming Tam" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Statistical offices that run rotating panel surveys publish monthly levels and movements, nationally and for domains such as states, and allocate the sample so that each published estimate meets a precision target. We consider this choice when the domain estimates are made by a model and the national estimates by the composite estimator. The model is an area-level model for the direct estimates of several variables jointly, using the full design covariance of their sampling errors across variables and months; each stratum has a level, a month effect common to all strata, and a deviation that follows a first-order autoregression.…" />
+<meta name="twitter:description" property="og:description" content="Statistical offices that run rotating panel surveys publish monthly levels and movements, nationally and for domains such as states, and allocate the sample so that each published estimate meets a precision target. We consider this choice when the domain estimates are made by a model and the national estimates by the composite estimator. The model is an area-level model for the direct estimates of several variables jointly, using the full design covariance of their sampling errors across variables and months; each stratum has a level, a month effect common to all strata, and a deviation that follows a first-order autoregression.…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2606.03702.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2606.03702.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-10T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-10T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Siu-Ming Tam"},"dateModified":"2026-12-10T00:00:00+01:00","datePublished":"2026-12-10T00:00:00+01:00","description":"Statistical offices that run rotating panel surveys publish monthly levels and movements, nationally and for domains such as states, and allocate the sample so that each published estimate meets a precision target. We consider this choice when the domain estimates are made by a model and the national estimates by the composite estimator. The model is an area-level model for the direct estimates of several variables jointly, using the full design covariance of their sampling errors across variables and months; each stratum has a level, a month effect common to all strata, and a deviation that follows a first-order autoregression.…","headline":"Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2606.03702.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2606.03702.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Sequential Hierarchical Bayes Inference and Benchmarked Domain Estimation for Repeated Surveys</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Siu-Ming Tam
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      10 Dec 2026
+    </div>
+  </div><div class="summary-box">Hierarchical Bayesian area-level model with MCMC and Kalman filtering estimates repeated survey domains and optimizes sample allocation for precision targets.</div><h3>Abstract</h3>
+  <p>Statistical offices that run rotating panel surveys publish monthly levels and movements, nationally and for domains such as states, and allocate the sample so that each published estimate meets a precision target. We consider this choice when the domain estimates are made by a model and the national estimates by the composite estimator. The model is an area-level model for the direct estimates of several variables jointly, using the full design covariance of their sampling errors across variables and months; each stratum has a level, a month effect common to all strata, and a deviation that follows a first-order autoregression. It is fitted by Markov chain Monte Carlo once a year on a 13-month window, updated each month by an exact Kalman filter, and benchmarked to the national estimates. The sample is allocated to strata so that the published estimate furthest from its precision target is as close to it as possible. The standard error of each estimate is predicted before the sample is drawn, for the estimator that will be used to publish it: the model for domain estimates and the composite estimator for national estimates. The settings of the priors are chosen on simulated populations so that the intervals have their nominal coverage over repeated populations and samples, and then checked on new replicates. In a 37-month simulation built from the 2021 Australian Census, the 95 per cent intervals cover the true values about 95 per cent of the time, for levels and movements in every domain. Compared with the composite estimator used with the allocation that is optimal for it, the proposed strategy lowers the root mean squared error of the domain estimates by about a fifth for levels and a third for monthly movements. Most of the gain comes from the estimator rather than the allocation, and whether the strategy also saves budget depends on which precision targets bind.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2606.03702" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2606.03702" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

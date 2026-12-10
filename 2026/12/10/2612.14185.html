@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Robust Selection under Partially Identified Label Shift</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Robust Selection under Partially Identified Label Shift" />
+<meta name="author" content="Seungjin Choi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Selecting candidates with false discovery rate (FDR) control becomes difficult when the population being screened differs from the labeled source population. Under label shift, class proportions may change while feature distributions within each class stay fixed. When features are summarized by a fixed partition into cells, such as prediction-score bins, several class mixtures may produce the same test cell frequencies but different non-target probabilities within cells. The test mixture is then only partially identified. We seek robustness to this ambiguity by bounding the expected false discovery proportion (FDP), conditional on the observed cell indices and nonempty selected set, under every…" />
+<meta name="twitter:description" property="og:description" content="Selecting candidates with false discovery rate (FDR) control becomes difficult when the population being screened differs from the labeled source population. Under label shift, class proportions may change while feature distributions within each class stay fixed. When features are summarized by a fixed partition into cells, such as prediction-score bins, several class mixtures may produce the same test cell frequencies but different non-target probabilities within cells. The test mixture is then only partially identified. We seek robustness to this ambiguity by bounding the expected false discovery proportion (FDP), conditional on the observed cell indices and nonempty selected set, under every…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14185.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14185.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-10T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-10T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Robust Selection under Partially Identified Label Shift" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Seungjin Choi"},"dateModified":"2026-12-10T00:00:00+01:00","datePublished":"2026-12-10T00:00:00+01:00","description":"Selecting candidates with false discovery rate (FDR) control becomes difficult when the population being screened differs from the labeled source population. Under label shift, class proportions may change while feature distributions within each class stay fixed. When features are summarized by a fixed partition into cells, such as prediction-score bins, several class mixtures may produce the same test cell frequencies but different non-target probabilities within cells. The test mixture is then only partially identified. We seek robustness to this ambiguity by bounding the expected false discovery proportion (FDP), conditional on the observed cell indices and nonempty selected set, under every…","headline":"Robust Selection under Partially Identified Label Shift","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14185.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/10/2612.14185.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Robust Selection under Partially Identified Label Shift</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Seungjin Choi
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      10 Dec 2026
+    </div>
+  </div><div class="summary-box">Develops robust candidate-selection rules with FDR and pFDR control under partially identified label shift using linear programming.</div><h3>Abstract</h3>
+  <p>Selecting candidates with false discovery rate (FDR) control becomes difficult when the population being screened differs from the labeled source population. Under label shift, class proportions may change while feature distributions within each class stay fixed. When features are summarized by a fixed partition into cells, such as prediction-score bins, several class mixtures may produce the same test cell frequencies but different non-target probabilities within cells. The test mixture is then only partially identified. We seek robustness to this ambiguity by bounding the expected false discovery proportion (FDP), conditional on the observed cell indices and nonempty selected set, under every compatible mixture. This guarantee holds for each nonempty output, rather than only on average, and implies both FDR and positive FDR (pFDR) control. Separate protection combines each cell’s worst case, although these may not occur together. We introduce shared protection, which averages the selected candidates’ non-target probabilities under each compatible mixture and requires every average to meet the error bound. Using a test batch’s cell counts, the rule chooses how many candidates to select from each cell, possibly at random. With class-conditional cell distributions and test cell frequencies known, a linear program (LP) assigns probabilities to valid selections to maximize guaranteed yield, the worst-case expected number of true discoveries per candidate. Shared protection can select with probability approaching one as batches grow, even when separate protection permits no nonempty selection with this guarantee. A smaller LP bounds yield at every batch size and gives its exact large-batch limit above the limiting error threshold, quantifying the loss from separate protection.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.14185" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.14185" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
