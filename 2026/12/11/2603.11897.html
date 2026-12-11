@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Deriving the term-structure of loan write-off risk under IFRS 9 by using survival analysis: A benchmark study</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Deriving the term-structure of loan write-off risk under IFRS 9 by using survival analysis: A benchmark study" />
+<meta name="author" content="Arno Botha, Marcel Muller, Mohammed Gabru, Janette Larney" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The estimation of marginal loan write-off probabilities is a non-trivial task when modelling the loss given default (LGD) risk parameter in credit risk. We explore two types of survival models in estimating the overall write-off probability over spell time, where these probabilities form the term-structure of write-off risk in aggregate. These survival models include a discrete-time hazard (DtH) model and a conditional inference (CI) survival tree. Both models are estimated across two settings: a classical single-risk setting and a competing risks setting. All of these (first-stage) write-off risk models are then ensconced in a broader two-stage LGD-modelling strategy, wherein a…" />
+<meta name="twitter:description" property="og:description" content="The estimation of marginal loan write-off probabilities is a non-trivial task when modelling the loss given default (LGD) risk parameter in credit risk. We explore two types of survival models in estimating the overall write-off probability over spell time, where these probabilities form the term-structure of write-off risk in aggregate. These survival models include a discrete-time hazard (DtH) model and a conditional inference (CI) survival tree. Both models are estimated across two settings: a classical single-risk setting and a competing risks setting. All of these (first-stage) write-off risk models are then ensconced in a broader two-stage LGD-modelling strategy, wherein a…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2603.11897.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2603.11897.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-11T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-11T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Deriving the term-structure of loan write-off risk under IFRS 9 by using survival analysis: A benchmark study" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Arno Botha, Marcel Muller, Mohammed Gabru, Janette Larney"},"dateModified":"2026-12-11T00:00:00+01:00","datePublished":"2026-12-11T00:00:00+01:00","description":"The estimation of marginal loan write-off probabilities is a non-trivial task when modelling the loss given default (LGD) risk parameter in credit risk. We explore two types of survival models in estimating the overall write-off probability over spell time, where these probabilities form the term-structure of write-off risk in aggregate. These survival models include a discrete-time hazard (DtH) model and a conditional inference (CI) survival tree. Both models are estimated across two settings: a classical single-risk setting and a competing risks setting. All of these (first-stage) write-off risk models are then ensconced in a broader two-stage LGD-modelling strategy, wherein a…","headline":"Deriving the term-structure of loan write-off risk under IFRS 9 by using survival analysis: A benchmark study","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2603.11897.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2603.11897.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Deriving the term-structure of loan write-off risk under IFRS 9 by using survival analysis: A benchmark study</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Arno Botha, Marcel Muller, Mohammed Gabru, Janette Larney
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      11 Dec 2026
+    </div>
+  </div><div class="summary-box">Benchmarks discrete-time hazard and survival tree models for estimating loan write-off probabilities within two-stage LGD modeling under IFRS 9.</div><h3>Abstract</h3>
+  <p>The estimation of marginal loan write-off probabilities is a non-trivial task when modelling the loss given default (LGD) risk parameter in credit risk. We explore two types of survival models in estimating the overall write-off probability over spell time, where these probabilities form the term-structure of write-off risk in aggregate. These survival models include a discrete-time hazard (DtH) model and a conditional inference (CI) survival tree. Both models are estimated across two settings: a classical single-risk setting and a competing risks setting. All of these (first-stage) write-off risk models are then ensconced in a broader two-stage LGD-modelling strategy, wherein a loss severity model is estimated in the second stage. A benchmark study is conducted using residential mortgage data. We find that the single-risk DtH-model outperforms competitors, whilst the competing risks DtH-model is the best-in-class. However, a single-stage LGD-model is still the best, likely due to the peculiar ‘L-shaped’ LGD-distribution in our data. We believe that our work can enhance LGD-modelling practices when estimating the expected credit loss under the International Financial Reporting Standard (IFRS 9). In practice, our results can themselves inform the appropriate model choice and help guide practitioners on crafting applicable diagnostics in assessing their survival models.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2603.11897" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2603.11897" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Morphology-Guided Conditional Autoregressive Negative Binomial Models for Predicting Spatial Gene Expression from Histology</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Morphology-Guided Conditional Autoregressive Negative Binomial Models for Predicting Spatial Gene Expression from Histology" />
+<meta name="author" content="Amin Abed" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Spatial transcriptomics measures gene expression at many locations in a tissue section, while routine haematoxylin and eosin (H&amp;E) images show the tissue structure at the same locations. Most methods that predict expression from histology treat spots as independent, model transformed expression rather than counts, and give no measure of predictive uncertainty. We propose a morphology-guided conditional autoregressive negative binomial model (MG-CAR-NB) for within-section prediction of spot-level counts. Counts follow a negative binomial distribution with a library-size offset and image covariates, and a spatial random effect follows a proper conditional autoregressive (CAR) prior whose neighbour weights decay with the distance between…" />
+<meta name="twitter:description" property="og:description" content="Spatial transcriptomics measures gene expression at many locations in a tissue section, while routine haematoxylin and eosin (H&amp;E) images show the tissue structure at the same locations. Most methods that predict expression from histology treat spots as independent, model transformed expression rather than counts, and give no measure of predictive uncertainty. We propose a morphology-guided conditional autoregressive negative binomial model (MG-CAR-NB) for within-section prediction of spot-level counts. Counts follow a negative binomial distribution with a library-size offset and image covariates, and a spatial random effect follows a proper conditional autoregressive (CAR) prior whose neighbour weights decay with the distance between…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2612.16184.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2612.16184.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-11T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-11T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Morphology-Guided Conditional Autoregressive Negative Binomial Models for Predicting Spatial Gene Expression from Histology" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Amin Abed"},"dateModified":"2026-12-11T00:00:00+01:00","datePublished":"2026-12-11T00:00:00+01:00","description":"Spatial transcriptomics measures gene expression at many locations in a tissue section, while routine haematoxylin and eosin (H\u0026amp;E) images show the tissue structure at the same locations. Most methods that predict expression from histology treat spots as independent, model transformed expression rather than counts, and give no measure of predictive uncertainty. We propose a morphology-guided conditional autoregressive negative binomial model (MG-CAR-NB) for within-section prediction of spot-level counts. Counts follow a negative binomial distribution with a library-size offset and image covariates, and a spatial random effect follows a proper conditional autoregressive (CAR) prior whose neighbour weights decay with the distance between…","headline":"Morphology-Guided Conditional Autoregressive Negative Binomial Models for Predicting Spatial Gene Expression from Histology","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2612.16184.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/11/2612.16184.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Morphology-Guided Conditional Autoregressive Negative Binomial Models for Predicting Spatial Gene Expression from Histology</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Amin Abed
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP
+      <span class="sep">&middot;</span>
+      11 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>Spatial transcriptomics measures gene expression at many locations in a tissue section, while routine haematoxylin and eosin (H&amp;E) images show the tissue structure at the same locations. Most methods that predict expression from histology treat spots as independent, model transformed expression rather than counts, and give no measure of predictive uncertainty. We propose a morphology-guided conditional autoregressive negative binomial model (MG-CAR-NB) for within-section prediction of spot-level counts. Counts follow a negative binomial distribution with a library-size offset and image covariates, and a spatial random effect follows a proper conditional autoregressive (CAR) prior whose neighbour weights decay with the distance between image embeddings of neighbouring spots, so that smoothing is reduced across visible tissue borders. A single morphology parameter sets this decay, and its zero value gives the usual distance-only CAR model. The precision matrix is rescaled for every value of this parameter, and hyperparameters are estimated by maximising a Laplace approximation to the marginal likelihood. In a simulation study, morphology weighting reduced prediction error at tissue boundaries by up to 13.5% when image features carried information on tissue compartments, with almost no cost when they did not. In 22 Visium sections of prostate cancer from HEST-1k, with foundation model embeddings as image features, the spatial models raised the mean held-out Pearson correlation from at most 0.59 for image-only models to 0.71, with calibrated predictive distributions. Morphology weighting gave a small further gain in 18 of 22 sections when neighbouring spots were measured, but a less consistent gain when whole tissue regions were held out, and the estimated weight was largest for smooth muscle and stromal genes.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.16184" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.16184" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
