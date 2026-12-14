@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Why Quasi-Monte Carlo Can Remain Effective in SDE Simulation: An Effective Dimension Perspective</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Why Quasi-Monte Carlo Can Remain Effective in SDE Simulation: An Effective Dimension Perspective" />
+<meta name="author" content="Du Ouyang, Xiaoqun Wang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="We consider the computation of the expectation $\mathbb{E}[f(X_T)]$ using quasi-Monte Carlo (QMC) methods, where $X_T$ denotes the terminal value of the solution to a stochastic differential equation (SDE) and $f$ is a given function. We approximate $X_T$ by its Euler–Maruyama (EM) approximation $\widetilde X_T$, computed on a time grid with $m$ time steps. After standardizing the Brownian increments, $ f(\widetilde X_T)$ can be represented as a deterministic function of independent standard Gaussian variables. Its nominal dimension grows with $ m$ and can therefore become very large when a fine time discretization is required. This may deteriorate the performance of QMC.…" />
+<meta name="twitter:description" property="og:description" content="We consider the computation of the expectation $\mathbb{E}[f(X_T)]$ using quasi-Monte Carlo (QMC) methods, where $X_T$ denotes the terminal value of the solution to a stochastic differential equation (SDE) and $f$ is a given function. We approximate $X_T$ by its Euler–Maruyama (EM) approximation $\widetilde X_T$, computed on a time grid with $m$ time steps. After standardizing the Brownian increments, $ f(\widetilde X_T)$ can be represented as a deterministic function of independent standard Gaussian variables. Its nominal dimension grows with $ m$ and can therefore become very large when a fine time discretization is required. This may deteriorate the performance of QMC.…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.17466.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.17466.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-14T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-14T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Why Quasi-Monte Carlo Can Remain Effective in SDE Simulation: An Effective Dimension Perspective" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Du Ouyang, Xiaoqun Wang"},"dateModified":"2026-12-14T00:00:00+01:00","datePublished":"2026-12-14T00:00:00+01:00","description":"We consider the computation of the expectation $\\mathbb{E}[f(X_T)]$ using quasi-Monte Carlo (QMC) methods, where $X_T$ denotes the terminal value of the solution to a stochastic differential equation (SDE) and $f$ is a given function. We approximate $X_T$ by its Euler–Maruyama (EM) approximation $\\widetilde X_T$, computed on a time grid with $m$ time steps. After standardizing the Brownian increments, $ f(\\widetilde X_T)$ can be represented as a deterministic function of independent standard Gaussian variables. Its nominal dimension grows with $ m$ and can therefore become very large when a fine time discretization is required. This may deteriorate the performance of QMC.…","headline":"Why Quasi-Monte Carlo Can Remain Effective in SDE Simulation: An Effective Dimension Perspective","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.17466.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.17466.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Why Quasi-Monte Carlo Can Remain Effective in SDE Simulation: An Effective Dimension Perspective</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Du Ouyang, Xiaoqun Wang
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      14 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>We consider the computation of the expectation $\mathbb{E}[f(X_T)]$ using quasi-Monte Carlo (QMC) methods, where $X_T$ denotes the terminal value of the solution to a stochastic differential equation (SDE) and $f$ is a given function. We approximate $X_T$ by its Euler–Maruyama (EM) approximation $\widetilde X_T$, computed on a time grid with $m$ time steps. After standardizing the Brownian increments, $ f(\widetilde X_T)$ can be represented as a deterministic function of independent standard Gaussian variables. Its nominal dimension grows with $ m$ and can therefore become very large when a fine time discretization is required. This may deteriorate the performance of QMC. In practice, however, QMC performance often remains stable as $ m$ increases. This paper explains this apparent discrepancy from an effective dimension perspective. Under suitable smoothness assumptions on the coefficients and $ f$, we prove that, for each fixed order of components in ANOVA decomposition of $ f(\widetilde X_T)$, the corresponding variance contribution converges at the rate $O(m^{-1/2})$ to the variance of the associated Wiener–It\^o chaos component of $f(X_T)$. This implies that the superposition effective dimension of $ f(\widetilde X_{T})$ remains bounded for all sufficiently large $m$. We further prove that its ANOVA mean dimension converges at the same rate $O(m^{-1/2})$ to a finite limit characterized by the Malliavin derivative of $f(X_T)$. These convergence results remain valid under substantially weaker regularity assumptions, albeit without a universal convergence rate. These results demonstrate Wiener–It\^o chaos and Malliavin calculus as powerful tools for analysing the effective dimension of the integrand induced by EM discretizations. Numerical experiments show that randomized QMC methods outperform Monte Carlo and remain stable as $m $ increases.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.17466" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.17466" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

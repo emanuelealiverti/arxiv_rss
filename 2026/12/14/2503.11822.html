@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>GPDFlow: Generative Multivariate Threshold Exceedance Modeling via Normalizing Flows</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="GPDFlow: Generative Multivariate Threshold Exceedance Modeling via Normalizing Flows" />
+<meta name="author" content="Chenglei Hu, Daniela Castro-Camilo" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Flexible generative models can struggle to learn multivariate tail distributions and extrapolate beyond observed data. We introduce GPDFlow, a generative framework that incorporates extreme value theory as a structural inductive bias into normalizing flows. By parameterizing the spectral distribution of the multivariate generalized Pareto distribution (mGPD) with a shared conditional flow, GPDFlow combines flexible dependence modeling with explicit marginal tail parameters while preserving the defining properties of the mGPD. We establish stability bounds for tail-dependence measures under spectral approximation errors and characterize how spectral flow flexibility can mask marginal parameter errors during likelihood-based learning. This compensation can compromise estimation of…" />
+<meta name="twitter:description" property="og:description" content="Flexible generative models can struggle to learn multivariate tail distributions and extrapolate beyond observed data. We introduce GPDFlow, a generative framework that incorporates extreme value theory as a structural inductive bias into normalizing flows. By parameterizing the spectral distribution of the multivariate generalized Pareto distribution (mGPD) with a shared conditional flow, GPDFlow combines flexible dependence modeling with explicit marginal tail parameters while preserving the defining properties of the mGPD. We establish stability bounds for tail-dependence measures under spectral approximation errors and characterize how spectral flow flexibility can mask marginal parameter errors during likelihood-based learning. This compensation can compromise estimation of…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2503.11822.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2503.11822.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-14T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-14T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="GPDFlow: Generative Multivariate Threshold Exceedance Modeling via Normalizing Flows" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Chenglei Hu, Daniela Castro-Camilo"},"dateModified":"2026-12-14T00:00:00+01:00","datePublished":"2026-12-14T00:00:00+01:00","description":"Flexible generative models can struggle to learn multivariate tail distributions and extrapolate beyond observed data. We introduce GPDFlow, a generative framework that incorporates extreme value theory as a structural inductive bias into normalizing flows. By parameterizing the spectral distribution of the multivariate generalized Pareto distribution (mGPD) with a shared conditional flow, GPDFlow combines flexible dependence modeling with explicit marginal tail parameters while preserving the defining properties of the mGPD. We establish stability bounds for tail-dependence measures under spectral approximation errors and characterize how spectral flow flexibility can mask marginal parameter errors during likelihood-based learning. This compensation can compromise estimation of…","headline":"GPDFlow: Generative Multivariate Threshold Exceedance Modeling via Normalizing Flows","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2503.11822.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2503.11822.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>GPDFlow: Generative Multivariate Threshold Exceedance Modeling via Normalizing Flows</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Chenglei Hu, Daniela Castro-Camilo
+      <span class="sep">&middot;</span>
+      stat.ME, stat.ML
+      <span class="sep">&middot;</span>
+      14 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces a normalizing-flow generative model embedding multivariate generalized Pareto extreme value theory for joint tail exceedances, with marginal calibration strategies.</div><h3>Abstract</h3>
+  <p>Flexible generative models can struggle to learn multivariate tail distributions and extrapolate beyond observed data. We introduce GPDFlow, a generative framework that incorporates extreme value theory as a structural inductive bias into normalizing flows. By parameterizing the spectral distribution of the multivariate generalized Pareto distribution (mGPD) with a shared conditional flow, GPDFlow combines flexible dependence modeling with explicit marginal tail parameters while preserving the defining properties of the mGPD. We establish stability bounds for tail-dependence measures under spectral approximation errors and characterize how spectral flow flexibility can mask marginal parameter errors during likelihood-based learning. This compensation can compromise estimation of both marginal tail behavior and extremal dependence, even when the likelihood remains nearly unchanged. To mitigate this effect, we develop two learning strategies: joint likelihood-based training with a marginal calibration penalty, and two-stage training using maximum mean discrepancy on a differentiable, censored representation of the observations. Simulation experiments demonstrate the flow compensation phenomenon and the effectiveness of marginal regularization. Comparisons with a parametric mGPD and a probit-transformed neural spline flow show improved estimation of marginal and joint tail-risk quantities in a range of settings. An application to extreme exchange-rate movements across 22 currencies illustrates GPDFlow’s practical utility.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2503.11822" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2503.11822" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

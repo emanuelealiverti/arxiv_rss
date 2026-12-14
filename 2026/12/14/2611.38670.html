@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Sparse Sufficient Dimension Reduction for Block-Missing Multimodal Data</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Sparse Sufficient Dimension Reduction for Block-Missing Multimodal Data" />
+<meta name="author" content="Kim Jiyeop, Seung Jun Shin" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Integrating multiple data modalities increases predictor dimensionality, highlighting the need for dimension reduction. However, blockwise missingness complicates the application of many dimension reduction methods formulated as generalized eigenvalue problems. We propose a sparse dimension reduction framework for block-missing multimodal data. Our framework uses separate covariance shrinkage to construct method-specific matrices for the corresponding generalized eigenvalue problems, which are subsequently reformulated as penalized regression problems to induce sparsity. We further propose a prediction-based criterion for jointly selecting the covariance shrinkage and solver penalty parameters. Simulation studies across a range of dimension reduction methods, covariance structures, and missingness patterns demonstrate improved performance…" />
+<meta name="twitter:description" property="og:description" content="Integrating multiple data modalities increases predictor dimensionality, highlighting the need for dimension reduction. However, blockwise missingness complicates the application of many dimension reduction methods formulated as generalized eigenvalue problems. We propose a sparse dimension reduction framework for block-missing multimodal data. Our framework uses separate covariance shrinkage to construct method-specific matrices for the corresponding generalized eigenvalue problems, which are subsequently reformulated as penalized regression problems to induce sparsity. We further propose a prediction-based criterion for jointly selecting the covariance shrinkage and solver penalty parameters. Simulation studies across a range of dimension reduction methods, covariance structures, and missingness patterns demonstrate improved performance…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2611.38670.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2611.38670.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-14T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-14T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sparse Sufficient Dimension Reduction for Block-Missing Multimodal Data" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kim Jiyeop, Seung Jun Shin"},"dateModified":"2026-12-14T00:00:00+01:00","datePublished":"2026-12-14T00:00:00+01:00","description":"Integrating multiple data modalities increases predictor dimensionality, highlighting the need for dimension reduction. However, blockwise missingness complicates the application of many dimension reduction methods formulated as generalized eigenvalue problems. We propose a sparse dimension reduction framework for block-missing multimodal data. Our framework uses separate covariance shrinkage to construct method-specific matrices for the corresponding generalized eigenvalue problems, which are subsequently reformulated as penalized regression problems to induce sparsity. We further propose a prediction-based criterion for jointly selecting the covariance shrinkage and solver penalty parameters. Simulation studies across a range of dimension reduction methods, covariance structures, and missingness patterns demonstrate improved performance…","headline":"Sparse Sufficient Dimension Reduction for Block-Missing Multimodal Data","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2611.38670.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2611.38670.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Sparse Sufficient Dimension Reduction for Block-Missing Multimodal Data</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Kim Jiyeop, Seung Jun Shin
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      14 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes sparse sufficient dimension reduction for block-missing multimodal data via covariance shrinkage and penalized regression reformulation, with a prediction-based tuning criterion.</div><h3>Abstract</h3>
+  <p>Integrating multiple data modalities increases predictor dimensionality, highlighting the need for dimension reduction. However, blockwise missingness complicates the application of many dimension reduction methods formulated as generalized eigenvalue problems. We propose a sparse dimension reduction framework for block-missing multimodal data. Our framework uses separate covariance shrinkage to construct method-specific matrices for the corresponding generalized eigenvalue problems, which are subsequently reformulated as penalized regression problems to induce sparsity. We further propose a prediction-based criterion for jointly selecting the covariance shrinkage and solver penalty parameters. Simulation studies across a range of dimension reduction methods, covariance structures, and missingness patterns demonstrate improved performance in both dimension reduction and variable selection. Finally, we apply the proposed framework to data from the Alzheimer’s Disease Neuroimaging Initiative (ADNI) to illustrate its practical utility.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2611.38670" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2611.38670" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

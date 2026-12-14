@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>BOP2-KM: Bayesian optimal phase II monitoring of a landmark survival probability with partial follow-up</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="BOP2-KM: Bayesian optimal phase II monitoring of a landmark survival probability with partial follow-up" />
+<meta name="author" content="Kentaro Takeda, Jun Takeda, Gosuke Homma, Atsuki Hashimoto" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Single-arm phase II oncology trials often take a landmark survival probability as the primary endpoint. Treated as binary, it forces an interim analysis either to wait, usually with accrual suspended, or to ignore the partial follow-up of patients at risk; monitoring a median or a hazard ratio instead changes the estimand. We propose BOP2-KM, a Bayesian optimal phase II (BOP2) design that monitors the landmark probability. Under a Dirichlet-process prior centered on a smooth survival curve, the posterior of the landmark probability is a finite product of beta variables with explicit moments, giving a moment-matched decision statistic and information fraction;…" />
+<meta name="twitter:description" property="og:description" content="Single-arm phase II oncology trials often take a landmark survival probability as the primary endpoint. Treated as binary, it forces an interim analysis either to wait, usually with accrual suspended, or to ignore the partial follow-up of patients at risk; monitoring a median or a hazard ratio instead changes the estimand. We propose BOP2-KM, a Bayesian optimal phase II (BOP2) design that monitors the landmark probability. Under a Dirichlet-process prior centered on a smooth survival curve, the posterior of the landmark probability is a finite product of beta variables with explicit moments, giving a moment-matched decision statistic and information fraction;…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.18828.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.18828.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-14T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-14T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="BOP2-KM: Bayesian optimal phase II monitoring of a landmark survival probability with partial follow-up" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kentaro Takeda, Jun Takeda, Gosuke Homma, Atsuki Hashimoto"},"dateModified":"2026-12-14T00:00:00+01:00","datePublished":"2026-12-14T00:00:00+01:00","description":"Single-arm phase II oncology trials often take a landmark survival probability as the primary endpoint. Treated as binary, it forces an interim analysis either to wait, usually with accrual suspended, or to ignore the partial follow-up of patients at risk; monitoring a median or a hazard ratio instead changes the estimand. We propose BOP2-KM, a Bayesian optimal phase II (BOP2) design that monitors the landmark probability. Under a Dirichlet-process prior centered on a smooth survival curve, the posterior of the landmark probability is a finite product of beta variables with explicit moments, giving a moment-matched decision statistic and information fraction;…","headline":"BOP2-KM: Bayesian optimal phase II monitoring of a landmark survival probability with partial follow-up","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.18828.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/14/2612.18828.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>BOP2-KM: Bayesian optimal phase II monitoring of a landmark survival probability with partial follow-up</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Kentaro Takeda, Jun Takeda, Gosuke Homma, Atsuki Hashimoto
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      14 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes a Bayesian phase II trial design monitoring landmark survival probability using a Dirichlet-process prior with moment-matched posterior decision statistics.</div><h3>Abstract</h3>
+  <p>Single-arm phase II oncology trials often take a landmark survival probability as the primary endpoint. Treated as binary, it forces an interim analysis either to wait, usually with accrual suspended, or to ignore the partial follow-up of patients at risk; monitoring a median or a hazard ratio instead changes the estimand. We propose BOP2-KM, a Bayesian optimal phase II (BOP2) design that monitors the landmark probability. Under a Dirichlet-process prior centered on a smooth survival curve, the posterior of the landmark probability is a finite product of beta variables with explicit moments, giving a moment-matched decision statistic and information fraction; the design reduces to binary BOP2 once all patients have reached the landmark. In a redesign of a published sarcoma trial (10% versus 25% six-month progression-free survival), BOP2-KM matched the Simon design power with one more patient and no accrual suspension; replayed on the published data with reconstructed enrollment dates, it continued at its scheduled interim analysis in every reconstruction, where the Simon design had to wait for the data to mature. Across nine simulated hazard shapes its type I error rate stayed near the nominal 10% (8.9-10.7%), whereas adapted designs monitoring a median or a hazard ratio reached 45.2% and one monitoring the landmark under a constant hazard 66.7%. With a final analysis after complete follow-up and no dropout, the type I error rate has a binomial bound whatever the hazard shape; with dropout, calibration under the anticipated dropout rate is an effective remedy.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.18828" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.18828" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
