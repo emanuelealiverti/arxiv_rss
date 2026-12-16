@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>HistGroup: Decomposing Ranking Gains in Temporal Knowledge Graph Forecasting</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="HistGroup: Decomposing Ranking Gains in Temporal Knowledge Graph Forecasting" />
+<meta name="author" content="Kaiyuan Hou, Jiahao Zhong, Hongdan Zheng, Hang Qi, Pei Yin" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In temporal knowledge graph forecasting, even random tie breaking can improve mean reciprocal rank (MRR) under average-rank evaluation. Gains over historical baselines therefore do not establish whether a forecaster can distinguish among candidates that history leaves tied. We introduce HistGroup, a model-agnostic framework for evaluating within-group discrimination via conditional score reassignment. History determines which candidates can exchange scores, while the forecaster determines which global ranks they can occupy. For each filtered query, HistGroup uniformly reassigns scores among candidates with equal historical support, such as pair or directed triple presence or count, preserving each group’s potentially nonconsecutive global ranks. Averaging global…" />
+<meta name="twitter:description" property="og:description" content="In temporal knowledge graph forecasting, even random tie breaking can improve mean reciprocal rank (MRR) under average-rank evaluation. Gains over historical baselines therefore do not establish whether a forecaster can distinguish among candidates that history leaves tied. We introduce HistGroup, a model-agnostic framework for evaluating within-group discrimination via conditional score reassignment. History determines which candidates can exchange scores, while the forecaster determines which global ranks they can occupy. For each filtered query, HistGroup uniformly reassigns scores among candidates with equal historical support, such as pair or directed triple presence or count, preserving each group’s potentially nonconsecutive global ranks. Averaging global…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.23951.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.23951.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-16T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-16T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="HistGroup: Decomposing Ranking Gains in Temporal Knowledge Graph Forecasting" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Kaiyuan Hou, Jiahao Zhong, Hongdan Zheng, Hang Qi, Pei Yin"},"dateModified":"2026-12-16T00:00:00+01:00","datePublished":"2026-12-16T00:00:00+01:00","description":"In temporal knowledge graph forecasting, even random tie breaking can improve mean reciprocal rank (MRR) under average-rank evaluation. Gains over historical baselines therefore do not establish whether a forecaster can distinguish among candidates that history leaves tied. We introduce HistGroup, a model-agnostic framework for evaluating within-group discrimination via conditional score reassignment. History determines which candidates can exchange scores, while the forecaster determines which global ranks they can occupy. For each filtered query, HistGroup uniformly reassigns scores among candidates with equal historical support, such as pair or directed triple presence or count, preserving each group’s potentially nonconsecutive global ranks. Averaging global…","headline":"HistGroup: Decomposing Ranking Gains in Temporal Knowledge Graph Forecasting","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.23951.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.23951.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>HistGroup: Decomposing Ranking Gains in Temporal Knowledge Graph Forecasting</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Kaiyuan Hou, Jiahao Zhong, Hongdan Zheng, Hang Qi, Pei Yin
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      16 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes HistGroup, a model-agnostic evaluation framework decomposing mean reciprocal rank gains in temporal knowledge graph forecasting via score reassignment among historically tied candidates.</div><h3>Abstract</h3>
+  <p>In temporal knowledge graph forecasting, even random tie breaking can improve mean reciprocal rank (MRR) under average-rank evaluation. Gains over historical baselines therefore do not establish whether a forecaster can distinguish among candidates that history leaves tied. We introduce HistGroup, a model-agnostic framework for evaluating within-group discrimination via conditional score reassignment. History determines which candidates can exchange scores, while the forecaster determines which global ranks they can occupy. For each filtered query, HistGroup uniformly reassigns scores among candidates with equal historical support, such as pair or directed triple presence or count, preserving each group’s potentially nonconsecutive global ranks. Averaging global reciprocal ranks across the answer’s group yields its expected reciprocal rank in $O(n\log n)$ time per query, handling ties without retraining or Monte Carlo sampling. This expectation decomposes MRR gain into the assignment gap (observed minus expected MRR) and the gain retained under reassignment. Residual fusion, adding two predictors’ weighted score difference to pair memory, outperforms pair memory on ICEWS14, ICEWS18 and YAGO despite negative assignment gaps under pair presence. Switching to directed triple presence reverses the gap in every ICEWS fit without changing predictions. Among queries with peers under all four references, familiar partners lacking the queried triple account for 95.3% and 93.7% of this shift on ICEWS14 and ICEWS18. At fixed component scores and weight, removing subtraction improves MRR and filtered Hits@1 in every ICEWS14 and YAGO fit, with within-group assignment providing over 99.5% of the MRR gain.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.23951" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.23951" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

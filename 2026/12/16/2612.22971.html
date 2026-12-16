@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework" />
+<meta name="author" content="Dipayan Banik, Shirin Massoumi, Zach Mooneyhan, Sridhar Bala Subramanian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The rapid growth of inverter-based resources (IBR) has changed transmission interconnection studies. As IBRs now dominate interconnection queues across North America, the model quality testing (MQT) process required to validate dynamic models in PSS/E and PSCAD has become a primary bottleneck. Manual validation is time-intensive and prone to inconsistency across engineering teams. By the end of 2023, over 12,000 active projects representing approximately 2,600 GW were awaiting interconnection study completion, with a median time-in-queue approaching five years. This paper presents the Automated Interconnection Management System (AIMS) Model Validation Framework, an AI-assisted tool that automates the MQT test suite required for…" />
+<meta name="twitter:description" property="og:description" content="The rapid growth of inverter-based resources (IBR) has changed transmission interconnection studies. As IBRs now dominate interconnection queues across North America, the model quality testing (MQT) process required to validate dynamic models in PSS/E and PSCAD has become a primary bottleneck. Manual validation is time-intensive and prone to inconsistency across engineering teams. By the end of 2023, over 12,000 active projects representing approximately 2,600 GW were awaiting interconnection study completion, with a median time-in-queue approaching five years. This paper presents the Automated Interconnection Management System (AIMS) Model Validation Framework, an AI-assisted tool that automates the MQT test suite required for…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.22971.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.22971.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-16T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-16T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Dipayan Banik, Shirin Massoumi, Zach Mooneyhan, Sridhar Bala Subramanian"},"dateModified":"2026-12-16T00:00:00+01:00","datePublished":"2026-12-16T00:00:00+01:00","description":"The rapid growth of inverter-based resources (IBR) has changed transmission interconnection studies. As IBRs now dominate interconnection queues across North America, the model quality testing (MQT) process required to validate dynamic models in PSS/E and PSCAD has become a primary bottleneck. Manual validation is time-intensive and prone to inconsistency across engineering teams. By the end of 2023, over 12,000 active projects representing approximately 2,600 GW were awaiting interconnection study completion, with a median time-in-queue approaching five years. This paper presents the Automated Interconnection Management System (AIMS) Model Validation Framework, an AI-assisted tool that automates the MQT test suite required for…","headline":"AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.22971.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/16/2612.22971.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>AI-assisted Validation of Inverter-based Resource Dynamic Models: The AIMS Model Quality Testing Framework</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Dipayan Banik, Shirin Massoumi, Zach Mooneyhan, Sridhar Bala Subramanian
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      16 Dec 2026
+    </div>
+  </div><div class="summary-box">An automated AI-assisted framework that runs model quality tests for inverter-based resource dynamic models in power grid interconnection studies.</div><h3>Abstract</h3>
+  <p>The rapid growth of inverter-based resources (IBR) has changed transmission interconnection studies. As IBRs now dominate interconnection queues across North America, the model quality testing (MQT) process required to validate dynamic models in PSS/E and PSCAD has become a primary bottleneck. Manual validation is time-intensive and prone to inconsistency across engineering teams. By the end of 2023, over 12,000 active projects representing approximately 2,600 GW were awaiting interconnection study completion, with a median time-in-queue approaching five years. This paper presents the Automated Interconnection Management System (AIMS) Model Validation Framework, an AI-assisted tool that automates the MQT test suite required for IBR interconnection approval. The system ingests PSS/E and PSCAD dynamic models and executes flat start, low- and high-voltage ride-through (LVRT/HVRT), small voltage and frequency disturbance, system strength, phase angle jump, and frequency step tests, aligned with ERCOT MQT requirements and adaptable to other ISO/RTO frameworks. We describe a file-routing layer that separates PSS/E and PSCAD bundles, an orchestrator that runs both simulators concurrently, a channel-alignment layer that normalizes signal names and point-of-interconnection scoring, and a multi-agent AI layer comprising a router with comparison, summary, and question-answer sub-agents. The AI layer fuses deterministic metrics (Pearson correlation, normalized RMS error, peak/mean deviation) with a large language model verdict to produce pass/fail decisions with a calibrated confidence score. A walkthrough demonstrates the pipeline on a representative HVRT scenario. Near-term priorities include expanded ISO/RTO compatibility and broader generation-technology coverage, alongside the reproducibility and audit requirements that distinguish acceptable AI use in regulated interconnection studies.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.22971" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.22971" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
