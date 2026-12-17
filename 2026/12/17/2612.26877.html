@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Conditional Graphical Modeling of Multivariate Cox Processes</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Conditional Graphical Modeling of Multivariate Cox Processes" />
+<meta name="author" content="Jasen Zhang, Shuoxun Xu, Kuang-Yao Lee, Theodore J. Zwang, Andrew J. Holbrook, Lexin Li" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Replicated multivariate point process data with subject-level covariates arise in longitudinal experiments, such as multiregion spike trains recorded weekly from aging mice. A central question is how the dependence among the processes varies with the covariates. However, existing graphical models for replicated point processes estimate a single graph, while covariate-dependent graphical models require directly observed variables. In this article, we propose a conditional graphical model for replicated multivariate Cox processes, in which the log-intensities are jointly Gaussian given the covariates, and their conditional precision operator encodes the graph at each covariate value. Although the intensities are unobserved, the conditional covariance…" />
+<meta name="twitter:description" property="og:description" content="Replicated multivariate point process data with subject-level covariates arise in longitudinal experiments, such as multiregion spike trains recorded weekly from aging mice. A central question is how the dependence among the processes varies with the covariates. However, existing graphical models for replicated point processes estimate a single graph, while covariate-dependent graphical models require directly observed variables. In this article, we propose a conditional graphical model for replicated multivariate Cox processes, in which the log-intensities are jointly Gaussian given the covariates, and their conditional precision operator encodes the graph at each covariate value. Although the intensities are unobserved, the conditional covariance…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/17/2612.26877.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/17/2612.26877.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-17T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-17T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Conditional Graphical Modeling of Multivariate Cox Processes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jasen Zhang, Shuoxun Xu, Kuang-Yao Lee, Theodore J. Zwang, Andrew J. Holbrook, Lexin Li"},"dateModified":"2026-12-17T00:00:00+01:00","datePublished":"2026-12-17T00:00:00+01:00","description":"Replicated multivariate point process data with subject-level covariates arise in longitudinal experiments, such as multiregion spike trains recorded weekly from aging mice. A central question is how the dependence among the processes varies with the covariates. However, existing graphical models for replicated point processes estimate a single graph, while covariate-dependent graphical models require directly observed variables. In this article, we propose a conditional graphical model for replicated multivariate Cox processes, in which the log-intensities are jointly Gaussian given the covariates, and their conditional precision operator encodes the graph at each covariate value. Although the intensities are unobserved, the conditional covariance…","headline":"Conditional Graphical Modeling of Multivariate Cox Processes","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/17/2612.26877.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/17/2612.26877.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Conditional Graphical Modeling of Multivariate Cox Processes</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Jasen Zhang, Shuoxun Xu, Kuang-Yao Lee, Theodore J. Zwang, Andrew J. Holbrook, Lexin Li
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP, stat.TH
+      <span class="sep">&middot;</span>
+      17 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes a covariate-dependent graphical model for replicated multivariate Cox processes, estimated by kernel smoothing and blockwise thresholding with theoretical guarantees.</div><h3>Abstract</h3>
+  <p>Replicated multivariate point process data with subject-level covariates arise in longitudinal experiments, such as multiregion spike trains recorded weekly from aging mice. A central question is how the dependence among the processes varies with the covariates. However, existing graphical models for replicated point processes estimate a single graph, while covariate-dependent graphical models require directly observed variables. In this article, we propose a conditional graphical model for replicated multivariate Cox processes, in which the log-intensities are jointly Gaussian given the covariates, and their conditional precision operator encodes the graph at each covariate value. Although the intensities are unobserved, the conditional covariance of their logarithms is determined by first- and second-order intensity moments, which can be estimated from the event times. We estimate these moments by kernel smoothing over event times and continuous covariates, and obtain the graph by blockwise thresholding in truncated Karhunen-Lo`eve coordinates. We establish convergence rates for the moment and operator estimators and selection consistency for the estimated graph. Simulations demonstrate that the proposed method accurately recovers graphs with smoothly varying dependence structures. An application to longitudinal spike train data from tauopathy and wild-type mice illustrates how neuronal functional connectivity evolves with age and varies with behavioral state.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.26877" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.26877" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
