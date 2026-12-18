@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets" />
+<meta name="author" content="Mithun Thakkar" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as…" />
+<meta name="twitter:description" property="og:description" content="Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.13735.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.13735.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-18T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-18T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mithun Thakkar"},"dateModified":"2026-12-18T00:00:00+01:00","datePublished":"2026-12-18T00:00:00+01:00","description":"Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as…","headline":"Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.13735.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.13735.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Benchmarking synthetic tabular data generators for structural coherence of behavioral and educational datasets</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Mithun Thakkar
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      18 Dec 2026
+    </div>
+  </div><div class="summary-box">Benchmarks diffusion- and LLM-based synthetic tabular data generators for preserving structural equation modeling properties, utility, and privacy in educational datasets.</div><h3>Abstract</h3>
+  <p>Synthetic tabular data is increasingly used to share private data in behavioural and educational settings. However, its suitability for structural equation modelling (SEM) remains unclear. This study asks if contemporary synthetic data generators preserve the measurement, structural, and inferential properties required for valid SEM-based analysis. A key obstacle is that most synthetic data generators were built for machine learning use cases with an explicit target variable. SEM-structured behavioural data instead contains only interrelated latent constructs. Naive substitutes such as PCA scores failed to preserve structural relationships. We resolved this by using the SEM-derived composite score of the endogenous construct as target. This is theoretically grounded since endogenous constructs act like dependent variables in linear SEM. Using PISA 2022 and TIMSS 2023 (Singapore) - we benchmark synthetic tabular data generators. We use a unified SEM-oriented evaluation pipeline, which assesses distributional fidelity, downstream utility (SEM metrics) and privacy risk on multiple synthetic data replications. To our knowledge, no study has systematically benchmarked generative architectures against SEM structural coherence criteria on behavioural data. Results show that diffusion-based generators achieve strong preservation of structural relationships and global SEM fit, while LLM-based generators are sensitive to model size and tuning. In small-sample settings, certain diffusion models show substantial privacy leakage, whereas well-tuned LLMs perform better on measurement and structural criteria. These findings highlight trade-offs between fidelity, stability, and privacy in synthetic data generation for SEM. The proposed evaluation framework provides practical guidance to deploy synthetic tabular data in behavioural and educational modelling.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.13735" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.13735" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

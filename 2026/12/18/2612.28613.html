@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Recovering causal information flow in partially observed dynamical systems</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Recovering causal information flow in partially observed dynamical systems" />
+<meta name="author" content="Yuan Yang, Jin Cheng" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Information flow quantifies directional contributions to marginal entropy rates using the governing equations and state distribution. Partial observations complicate its estimation because the distribution of hidden variables is unknown. For a broad class of nonlinear stochastic systems relevant to multiscale and turbulent dynamics, we derive recovery formulas using the latent posterior inferred through data assimilation. In the latent-to-observed direction, the hidden variable is the regression response, and its exact filtered mean preserves the required conditional regression and thus the population flow. In the reverse direction, the hidden variable is the predictor, so mean substitution generally changes the regression itself. Joint…" />
+<meta name="twitter:description" property="og:description" content="Information flow quantifies directional contributions to marginal entropy rates using the governing equations and state distribution. Partial observations complicate its estimation because the distribution of hidden variables is unknown. For a broad class of nonlinear stochastic systems relevant to multiscale and turbulent dynamics, we derive recovery formulas using the latent posterior inferred through data assimilation. In the latent-to-observed direction, the hidden variable is the regression response, and its exact filtered mean preserves the required conditional regression and thus the population flow. In the reverse direction, the hidden variable is the predictor, so mean substitution generally changes the regression itself. Joint…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.28613.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.28613.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-18T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-18T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Recovering causal information flow in partially observed dynamical systems" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Yuan Yang, Jin Cheng"},"dateModified":"2026-12-18T00:00:00+01:00","datePublished":"2026-12-18T00:00:00+01:00","description":"Information flow quantifies directional contributions to marginal entropy rates using the governing equations and state distribution. Partial observations complicate its estimation because the distribution of hidden variables is unknown. For a broad class of nonlinear stochastic systems relevant to multiscale and turbulent dynamics, we derive recovery formulas using the latent posterior inferred through data assimilation. In the latent-to-observed direction, the hidden variable is the regression response, and its exact filtered mean preserves the required conditional regression and thus the population flow. In the reverse direction, the hidden variable is the predictor, so mean substitution generally changes the regression itself. Joint…","headline":"Recovering causal information flow in partially observed dynamical systems","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.28613.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.28613.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Recovering causal information flow in partially observed dynamical systems</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Yuan Yang, Jin Cheng
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      18 Dec 2026
+    </div>
+  </div><div class="summary-box">Derives posterior-based estimators for directional information flow in partially observed stochastic dynamical systems, with benchmarks and an El Niño application.</div><h3>Abstract</h3>
+  <p>Information flow quantifies directional contributions to marginal entropy rates using the governing equations and state distribution. Partial observations complicate its estimation because the distribution of hidden variables is unknown. For a broad class of nonlinear stochastic systems relevant to multiscale and turbulent dynamics, we derive recovery formulas using the latent posterior inferred through data assimilation. In the latent-to-observed direction, the hidden variable is the regression response, and its exact filtered mean preserves the required conditional regression and thus the population flow. In the reverse direction, the hidden variable is the predictor, so mean substitution generally changes the regression itself. Joint sampling from the exact posterior recovers the population flow. Neither direction requires full-state density estimation. For separable model coefficients, the posterior-based reverse-flow estimator requires only univariate regressions, whose number is independent of the observed-state dimension for a fixed number of source basis functions. In the linear benchmarks, grid regression after joint sampling reduces relative deviations from 41-170% to at most 5.6%. We apply the framework to El Nino, where hidden ocean dynamics and stochastic atmospheric variability contribute to irregular and sometimes extreme climate events. Using 78 years of tropical Pacific temperature and pressure records and a multiscale model, we quantify hidden ocean-atmosphere feedbacks, including a stochastic feedback from central-Pacific temperature to wind-burst variability mediated entirely by state-dependent noise. The estimates suggest a stronger entropy-increasing influence of wind bursts in the central Pacific and a weaker entropy-reducing influence of thermocline adjustment in the eastern Pacific after 1999.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.28613" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.28613" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction" />
+<meta name="author" content="Huaqing Jin, Yanyuan Ma, Fei Jiang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Regional brain volumes and derived metrics help characterize structural changes in neurological disease. These volumetric metrics are typically estimated from magnetic resonance imaging (MRI). Accelerated MRI shortens scan time by acquiring fewer measurements, but reconstruction errors propagate to the estimated metrics and can compromise clinical decisions based on them. To account for this uncertainty, we apply multivariate conformal prediction (MCP) to construct a joint prediction set for the volumetric metrics. We further develop a semiparametric extension (SMCP) that exploits the structure of the conformal score to improve estimation of the prediction set radius. At comparable coverage, prediction set size provides…" />
+<meta name="twitter:description" property="og:description" content="Regional brain volumes and derived metrics help characterize structural changes in neurological disease. These volumetric metrics are typically estimated from magnetic resonance imaging (MRI). Accelerated MRI shortens scan time by acquiring fewer measurements, but reconstruction errors propagate to the estimated metrics and can compromise clinical decisions based on them. To account for this uncertainty, we apply multivariate conformal prediction (MCP) to construct a joint prediction set for the volumetric metrics. We further develop a semiparametric extension (SMCP) that exploits the structure of the conformal score to improve estimation of the prediction set radius. At comparable coverage, prediction set size provides…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.27748.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.27748.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-18T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-18T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Huaqing Jin, Yanyuan Ma, Fei Jiang"},"dateModified":"2026-12-18T00:00:00+01:00","datePublished":"2026-12-18T00:00:00+01:00","description":"Regional brain volumes and derived metrics help characterize structural changes in neurological disease. These volumetric metrics are typically estimated from magnetic resonance imaging (MRI). Accelerated MRI shortens scan time by acquiring fewer measurements, but reconstruction errors propagate to the estimated metrics and can compromise clinical decisions based on them. To account for this uncertainty, we apply multivariate conformal prediction (MCP) to construct a joint prediction set for the volumetric metrics. We further develop a semiparametric extension (SMCP) that exploits the structure of the conformal score to improve estimation of the prediction set radius. At comparable coverage, prediction set size provides…","headline":"Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.27748.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2612.27748.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Huaqing Jin, Yanyuan Ma, Fei Jiang
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      18 Dec 2026
+    </div>
+  </div><div class="summary-box">Develops multivariate and semiparametric conformal prediction sets for brain volumetric metrics, with tests for coverage under population distribution shifts.</div><h3>Abstract</h3>
+  <p>Regional brain volumes and derived metrics help characterize structural changes in neurological disease. These volumetric metrics are typically estimated from magnetic resonance imaging (MRI). Accelerated MRI shortens scan time by acquiring fewer measurements, but reconstruction errors propagate to the estimated metrics and can compromise clinical decisions based on them. To account for this uncertainty, we apply multivariate conformal prediction (MCP) to construct a joint prediction set for the volumetric metrics. We further develop a semiparametric extension (SMCP) that exploits the structure of the conformal score to improve estimation of the prediction set radius. At comparable coverage, prediction set size provides a criterion for selecting among reconstruction models. We also propose a hypothesis-testing framework to assess whether the sets retain their nominal coverage in a new population. Together, these components form an end-to-end pipeline that produces a prediction set from an accelerated scan and includes a safeguard for evaluating its applicability to new data. In simulation studies, both MCP and SMCP achieved coverage close to the nominal level, and their corresponding tests controlled the type I error rate. The SMCP-based test generally had higher power to detect distribution shifts. In an analysis of data from the Alzheimer’s Disease Neuroimaging Initiative, both methods achieved near-nominal empirical coverage, and the proposed tests yielded results consistent with those of a full-sample permutation test in detecting distribution shifts across Braak-associated brain regions. After accounting for reconstruction uncertainty, we found that abnormal interhemispheric volume asymmetry was more frequent in scans from participants with Alzheimer’s disease than in those from cognitively normal participants, particularly in regions associated with early Braak stages.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.27748" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.27748" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

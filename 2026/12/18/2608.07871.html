@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Crowd-Sourced Geographies of Income: Using Google Maps Points of Interest as High-Frequency Proxies for Sub-Municipal Income Estimation in Sao Paulo, Brazil</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Crowd-Sourced Geographies of Income: Using Google Maps Points of Interest as High-Frequency Proxies for Sub-Municipal Income Estimation in Sao Paulo, Brazil" />
+<meta name="author" content="Adrienne C. Kinney, Anya Workman, Ademar Takeo Akabane, Jenna Barac, Paulo Fernando Braga Carvalho, Jeova Farias, Fernando Nascimento, Paulo Ricardo da Silva Oliveira" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Accurate income data at a sub-municipal level assists urban planning and the allocation of social programmes. In Brazil, this data comes from a decennial census, leaving large gaps between updates. In this work, we assess whether the composition of crowd-sourced Google Maps Points of Interest (POIs) can serve as a high-frequency, low-cost proxy for average household income in S~ao Paulo’s census sectors. We represent each sector by its POI composition, reduced using principal component analysis and non-negative matrix factorisation. Using a data-leakage-aware spatial validation scheme, we then train a sweep of regression models and find the best-performing model achieves an…" />
+<meta name="twitter:description" property="og:description" content="Accurate income data at a sub-municipal level assists urban planning and the allocation of social programmes. In Brazil, this data comes from a decennial census, leaving large gaps between updates. In this work, we assess whether the composition of crowd-sourced Google Maps Points of Interest (POIs) can serve as a high-frequency, low-cost proxy for average household income in S~ao Paulo’s census sectors. We represent each sector by its POI composition, reduced using principal component analysis and non-negative matrix factorisation. Using a data-leakage-aware spatial validation scheme, we then train a sweep of regression models and find the best-performing model achieves an…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2608.07871.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2608.07871.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-18T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-18T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Crowd-Sourced Geographies of Income: Using Google Maps Points of Interest as High-Frequency Proxies for Sub-Municipal Income Estimation in Sao Paulo, Brazil" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Adrienne C. Kinney, Anya Workman, Ademar Takeo Akabane, Jenna Barac, Paulo Fernando Braga Carvalho, Jeova Farias, Fernando Nascimento, Paulo Ricardo da Silva Oliveira"},"dateModified":"2026-12-18T00:00:00+01:00","datePublished":"2026-12-18T00:00:00+01:00","description":"Accurate income data at a sub-municipal level assists urban planning and the allocation of social programmes. In Brazil, this data comes from a decennial census, leaving large gaps between updates. In this work, we assess whether the composition of crowd-sourced Google Maps Points of Interest (POIs) can serve as a high-frequency, low-cost proxy for average household income in S~ao Paulo’s census sectors. We represent each sector by its POI composition, reduced using principal component analysis and non-negative matrix factorisation. Using a data-leakage-aware spatial validation scheme, we then train a sweep of regression models and find the best-performing model achieves an…","headline":"Crowd-Sourced Geographies of Income: Using Google Maps Points of Interest as High-Frequency Proxies for Sub-Municipal Income Estimation in Sao Paulo, Brazil","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2608.07871.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/18/2608.07871.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Crowd-Sourced Geographies of Income: Using Google Maps Points of Interest as High-Frequency Proxies for Sub-Municipal Income Estimation in Sao Paulo, Brazil</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Adrienne C. Kinney, Anya Workman, Ademar Takeo Akabane, Jenna Barac, Paulo Fernando Braga Carvalho, Jeova Farias, Fernando Nascimento, Paulo Ricardo da Silva Oliveira
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      18 Dec 2026
+    </div>
+  </div><div class="summary-box">Evaluates Google Maps points-of-interest features with PCA, NMF, and regression models for sub-municipal income estimation in São Paulo.</div><h3>Abstract</h3>
+  <p>Accurate income data at a sub-municipal level assists urban planning and the allocation of social programmes. In Brazil, this data comes from a decennial census, leaving large gaps between updates. In this work, we assess whether the composition of crowd-sourced Google Maps Points of Interest (POIs) can serve as a high-frequency, low-cost proxy for average household income in S~ao Paulo’s census sectors. We represent each sector by its POI composition, reduced using principal component analysis and non-negative matrix factorisation. Using a data-leakage-aware spatial validation scheme, we then train a sweep of regression models and find the best-performing model achieves an $R^2$ of 0.66 on the held-out test sectors. Models using five NMF components perform comparably to those with the full count vector, suggesting income signal concentrates in a few recurring POI archetypes. Held-out residuals are significantly clustered in about 10% of the test set, with over-predictions in the historic centre and under-predictions in affluent pockets of the middle regions. These results suggest that commercial, crowd-sourced geospatial data can complement traditional income estimates between censuses and help track shifts in geospatial distribution.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2608.07871" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2608.07871" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
