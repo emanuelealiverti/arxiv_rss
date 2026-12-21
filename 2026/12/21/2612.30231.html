@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Parent--child orientation from phased haplotypes</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Parent–child orientation from phased haplotypes" />
+<meta name="author" content="Sunmin Oh, Donghyeon Lee, Choongwon Jeong, Hyoungmin Moon, Sara Jang, Gunwoong Park" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="We develop a statistical framework for parent–child orientation from phased haplotypes, without external information such as age or pedigree. Our approach exploits a transmission asymmetry in which recombination switches the inherited sequence between parental haplotypes while remaining on one child haplotype. The transmission-asymmetry hidden Markov model (TA-HMM) compares the two directions by exchanging the parental and child switch probabilities between the two individuals, holding local matching evidence fixed and summing over latent sharing paths. We quantify transmission asymmetry with a blockwise true-haplotype score and characterize when it identifies the parent. An exact boundary representation connects this score to the TA-HMM…" />
+<meta name="twitter:description" property="og:description" content="We develop a statistical framework for parent–child orientation from phased haplotypes, without external information such as age or pedigree. Our approach exploits a transmission asymmetry in which recombination switches the inherited sequence between parental haplotypes while remaining on one child haplotype. The transmission-asymmetry hidden Markov model (TA-HMM) compares the two directions by exchanging the parental and child switch probabilities between the two individuals, holding local matching evidence fixed and summing over latent sharing paths. We quantify transmission asymmetry with a blockwise true-haplotype score and characterize when it identifies the parent. An exact boundary representation connects this score to the TA-HMM…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30231.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30231.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-21T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Parent–child orientation from phased haplotypes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Sunmin Oh, Donghyeon Lee, Choongwon Jeong, Hyoungmin Moon, Sara Jang, Gunwoong Park"},"dateModified":"2026-12-21T00:00:00+01:00","datePublished":"2026-12-21T00:00:00+01:00","description":"We develop a statistical framework for parent–child orientation from phased haplotypes, without external information such as age or pedigree. Our approach exploits a transmission asymmetry in which recombination switches the inherited sequence between parental haplotypes while remaining on one child haplotype. The transmission-asymmetry hidden Markov model (TA-HMM) compares the two directions by exchanging the parental and child switch probabilities between the two individuals, holding local matching evidence fixed and summing over latent sharing paths. We quantify transmission asymmetry with a blockwise true-haplotype score and characterize when it identifies the parent. An exact boundary representation connects this score to the TA-HMM…","headline":"Parent–child orientation from phased haplotypes","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30231.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30231.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Parent--child orientation from phased haplotypes</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Sunmin Oh, Donghyeon Lee, Choongwon Jeong, Hyoungmin Moon, Sara Jang, Gunwoong Park
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      21 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduce a transmission-asymmetry hidden Markov model to infer parent–child haplotype orientation from phased data.</div><h3>Abstract</h3>
+  <p>We develop a statistical framework for parent–child orientation from phased haplotypes, without external information such as age or pedigree. Our approach exploits a transmission asymmetry in which recombination switches the inherited sequence between parental haplotypes while remaining on one child haplotype. The transmission-asymmetry hidden Markov model (TA-HMM) compares the two directions by exchanging the parental and child switch probabilities between the two individuals, holding local matching evidence fixed and summing over latent sharing paths. We quantify transmission asymmetry with a blockwise true-haplotype score and characterize when it identifies the parent. An exact boundary representation connects this score to the TA-HMM log-likelihood ratio through shared boundary weights. For any admissible parametrization, we bound the probability of a wrong sign under explicit conditions. The bound allows the match distribution induced by phasing to differ from that specified by the TA-HMM and requires no exact path recovery. If the expected score has the correct sign, the error bound for the averaged score decays exponentially with the number of independent runs. On the 1240K input, TA-HMM achieved 99–100% accuracy across block partitions for 100 parent–child pairs from the 1000 Genomes Project with about 134,000 reference individuals, compared with 59% for a phased identity-by-descent (IBD) score. With about 3,000 reference individuals, averaging scores over ten phasing runs improved TA-HMM accuracy, yielding 63–69% accuracy compared with 48% for phased IBD.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.30231" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.30231" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

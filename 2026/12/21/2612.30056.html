@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Agent-Agnostic Inference</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Agent-Agnostic Inference" />
+<meta name="author" content="Luyuan Wang, Zhiqi Huang, Zijian Guo, Siyu Heng" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents’ analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the…" />
+<meta name="twitter:description" property="og:description" content="AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents’ analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30056.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30056.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-21T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Agent-Agnostic Inference" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Luyuan Wang, Zhiqi Huang, Zijian Guo, Siyu Heng"},"dateModified":"2026-12-21T00:00:00+01:00","datePublished":"2026-12-21T00:00:00+01:00","description":"AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents’ analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the…","headline":"Agent-Agnostic Inference","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30056.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30056.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Agent-Agnostic Inference</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Luyuan Wang, Zhiqi Huang, Zijian Guo, Siyu Heng
+      <span class="sep">&middot;</span>
+      stat.ME, stat.ML
+      <span class="sep">&middot;</span>
+      21 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents’ analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the resulting reports using a prespecified scoring rule. We establish finite-sample Type I error control for the researcher’s target null, even if the agent pursues a different hypothesis in every run, never tests the target null, conducts invalid statistical analyses, or hallucinates its findings. The underlying exchangeability principle extends naturally to a broad range of statistical problems, including conditional independence and goodness-of-fit testing. To reduce computational costs, we further develop a sequential procedure with nonasymptotic error bounds and establish its first-order asymptotic optimality in terms of the expected number of agent runs under prespecified error constraints. In a null experiment using data from a randomized clinical trial involving 6,030 patients, 10.6% of agent-reported p-values fell below 0.05, more than twice the nominal rejection rate. Even in the presence of such miscalibration, our agentic randomization test guarantees finite-sample Type I error control for every fixed finite population satisfying the target null.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.30056" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.30056" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

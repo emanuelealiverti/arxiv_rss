@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes" />
+<meta name="author" content="Torben Martinussen, Pawel Morzywolek, Stijn Vansteelandt" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over…" />
+<meta name="twitter:description" property="og:description" content="Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30289.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30289.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-21T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Torben Martinussen, Pawel Morzywolek, Stijn Vansteelandt"},"dateModified":"2026-12-21T00:00:00+01:00","datePublished":"2026-12-21T00:00:00+01:00","description":"Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over…","headline":"Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30289.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.30289.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Torben Martinussen, Pawel Morzywolek, Stijn Vansteelandt
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      21 Dec 2026
+    </div>
+  </div><div class="summary-box">The paper proposes assumption‑lean omnibus tests for marginal and conditional treatment effects in survival analysis using cross‑fitted estimators.</div><h3>Abstract</h3>
+  <p>Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over the study period. We integrate squared treatment contrasts over time to prevent cancellation. The tests are constructed by inserting cross-fitted one-step estimators of the relevant treatment-effect contrasts into this integrated quadratic criterion, thereby naturally accommodating flexible machine-learning estimators of the nuisance functions. Under either null hypothesis, the relevant treatment-effect contrast vanishes, resulting in degenerate first-order asymptotics for the corresponding quadratic statistic. This can be accommodated for the marginal hypothesis, which admits a direct test, but requires regularization for the conditional hypothesis, which we achieve through a reproducing kernel Hilbert space embedding. We exploit its second-order structure to identify the relevant degenerate kernel and characterize the limiting null distribution at the $n$-rate. This leads to practically implementable multiplier procedures for obtaining critical values. Simulations show that the resulting procedures maintain the nominal type I error and have competitive or superior power across a wide range of alternatives.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.30289" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.30289" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

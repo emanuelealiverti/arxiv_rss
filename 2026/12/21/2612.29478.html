@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A novel and concise Shu's two-point method for fast least squares and regression analysis and its straightedge-and-compass construction</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A novel and concise Shu’s two-point method for fast least squares and regression analysis and its straightedge-and-compass construction" />
+<meta name="author" content="Jian-Jun Shu" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The method of least squares is a core technique widely used in statistics and machine learning to determine the best-fit line through a set of observed data points. Traditional implementations rely on matrix inversion and decomposition; these methods are computationally intensive and inefficient for large-scale data environments. This paper presents a novel, computationally efficient, and easy-to-understand two-point method for fast least squares and regression analysis. This approach determines the best-fit line by joining the geometric center and the mass center of the data, eliminating the need to solve a large system of equations; the paper demonstrates that this method is…" />
+<meta name="twitter:description" property="og:description" content="The method of least squares is a core technique widely used in statistics and machine learning to determine the best-fit line through a set of observed data points. Traditional implementations rely on matrix inversion and decomposition; these methods are computationally intensive and inefficient for large-scale data environments. This paper presents a novel, computationally efficient, and easy-to-understand two-point method for fast least squares and regression analysis. This approach determines the best-fit line by joining the geometric center and the mass center of the data, eliminating the need to solve a large system of equations; the paper demonstrates that this method is…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.29478.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.29478.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-21T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-21T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A novel and concise Shu’s two-point method for fast least squares and regression analysis and its straightedge-and-compass construction" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jian-Jun Shu"},"dateModified":"2026-12-21T00:00:00+01:00","datePublished":"2026-12-21T00:00:00+01:00","description":"The method of least squares is a core technique widely used in statistics and machine learning to determine the best-fit line through a set of observed data points. Traditional implementations rely on matrix inversion and decomposition; these methods are computationally intensive and inefficient for large-scale data environments. This paper presents a novel, computationally efficient, and easy-to-understand two-point method for fast least squares and regression analysis. This approach determines the best-fit line by joining the geometric center and the mass center of the data, eliminating the need to solve a large system of equations; the paper demonstrates that this method is…","headline":"A novel and concise Shu’s two-point method for fast least squares and regression analysis and its straightedge-and-compass construction","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.29478.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/21/2612.29478.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A novel and concise Shu's two-point method for fast least squares and regression analysis and its straightedge-and-compass construction</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Jian-Jun Shu
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      21 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces a geometric two-point method for fast least squares regression using basic arithmetic.</div><h3>Abstract</h3>
+  <p>The method of least squares is a core technique widely used in statistics and machine learning to determine the best-fit line through a set of observed data points. Traditional implementations rely on matrix inversion and decomposition; these methods are computationally intensive and inefficient for large-scale data environments. This paper presents a novel, computationally efficient, and easy-to-understand two-point method for fast least squares and regression analysis. This approach determines the best-fit line by joining the geometric center and the mass center of the data, eliminating the need to solve a large system of equations; the paper demonstrates that this method is an algebraically equivalent reconstruction of the method of least squares. Crucially, this approach requires only basic arithmetic operations (addition, subtraction, multiplication, and division), making it highly suitable for teaching basic statistics and machine learning in primary and secondary schools. This stands in stark contrast to the current schoolbook way of least squares and regression analysis based on classical Gaussian approach in statistics, as well as gradient descent in machine learning, all requiring university-level advanced calculus knowledge. Furthermore, this two-point method can be implemented using straightedge-and-compass construction and extended to manage measurement errors involving multiple independent and dependent variables. Its geometric intuitiveness and computational simplicity make it well-suited for big data applications in machine learning, such as knowledge-intensive engineering informatics applications.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.29478" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.29478" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
