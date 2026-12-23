@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Federated R-Learner for Heterogeneous Treatment Effect Estimation on Uncensored and Censored Outcomes</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Federated R-Learner for Heterogeneous Treatment Effect Estimation on Uncensored and Censored Outcomes" />
+<meta name="author" content="Linying Zhang, Runyan Xin, Yiqiao Jin, Nan Lin" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Objective: To develop communication-efficient federated algorithms for estimating heterogeneous treatment effects across distributed real-world datasets. Materials and Methods: We developed the Federated R-learner (FedR) for uncensored outcomes and FedRSurv for right-censored outcomes. Both methods require one round of communication to estimate the conditional average treatment effect (CATE) and an additional round to estimate its confidence intervals. First, sites fit nuisance models locally and share summary statistics with a coordinating center, which estimates and broadcasts the network-level CATE parameters. Sites then share score covariance matrices to construct federated sandwich confidence intervals. We compared both methods with their centralized counterparts in simulations…" />
+<meta name="twitter:description" property="og:description" content="Objective: To develop communication-efficient federated algorithms for estimating heterogeneous treatment effects across distributed real-world datasets. Materials and Methods: We developed the Federated R-learner (FedR) for uncensored outcomes and FedRSurv for right-censored outcomes. Both methods require one round of communication to estimate the conditional average treatment effect (CATE) and an additional round to estimate its confidence intervals. First, sites fit nuisance models locally and share summary statistics with a coordinating center, which estimates and broadcasts the network-level CATE parameters. Sites then share score covariance matrices to construct federated sandwich confidence intervals. We compared both methods with their centralized counterparts in simulations…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36215.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36215.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Federated R-Learner for Heterogeneous Treatment Effect Estimation on Uncensored and Censored Outcomes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Linying Zhang, Runyan Xin, Yiqiao Jin, Nan Lin"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"Objective: To develop communication-efficient federated algorithms for estimating heterogeneous treatment effects across distributed real-world datasets. Materials and Methods: We developed the Federated R-learner (FedR) for uncensored outcomes and FedRSurv for right-censored outcomes. Both methods require one round of communication to estimate the conditional average treatment effect (CATE) and an additional round to estimate its confidence intervals. First, sites fit nuisance models locally and share summary statistics with a coordinating center, which estimates and broadcasts the network-level CATE parameters. Sites then share score covariance matrices to construct federated sandwich confidence intervals. We compared both methods with their centralized counterparts in simulations…","headline":"Federated R-Learner for Heterogeneous Treatment Effect Estimation on Uncensored and Censored Outcomes","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36215.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36215.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Federated R-Learner for Heterogeneous Treatment Effect Estimation on Uncensored and Censored Outcomes</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Linying Zhang, Runyan Xin, Yiqiao Jin, Nan Lin
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><div class="summary-box">Federated R-learner estimates heterogeneous treatment effects from distributed data using two communication rounds.</div><h3>Abstract</h3>
+  <p>Objective: To develop communication-efficient federated algorithms for estimating heterogeneous treatment effects across distributed real-world datasets. Materials and Methods: We developed the Federated R-learner (FedR) for uncensored outcomes and FedRSurv for right-censored outcomes. Both methods require one round of communication to estimate the conditional average treatment effect (CATE) and an additional round to estimate its confidence intervals. First, sites fit nuisance models locally and share summary statistics with a coordinating center, which estimates and broadcasts the network-level CATE parameters. Sites then share score covariance matrices to construct federated sandwich confidence intervals. We compared both methods with their centralized counterparts in simulations and evaluated FedRSurv in two real-world studies using electronic health records from 15 care sites. Results: In simulations, FedR and FedRSurv were about as accurate as their centralized counterparts, with slightly higher variance from fitting the nuisance models at each site, and their confidence intervals had nominal coverage. Covariate shift modestly widened the gap between the federated and centralized estimators, while poor treatment or censoring overlap did not. Furthermore, FedRSurv was robust to the censoring mechanism, including treatment-dependent informative censoring, and its gap grew only modestly with the censoring rate. In two real-world studies, FedRSurv’s patient-level estimates were highly correlated with the centralized estimates (Pearson’s r = 0.98 in both) and recovered the expected protective effect of angiotensin-converting enzyme inhibitors versus thiazides on hypokalemia. Conclusion: FedR and FedRSurv estimate heterogeneous treatment effects from federated health datasets with two rounds of communication and accuracy close to centralized analyses.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.36215" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.36215" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

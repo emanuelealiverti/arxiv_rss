@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Can a post-disaster survey see local differences? A Hurricane Helene case study combining Bayesian spatially varying latent effects and evacuation modeling</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Can a post-disaster survey see local differences? A Hurricane Helene case study combining Bayesian spatially varying latent effects and evacuation modeling" />
+<meta name="author" content="Jayaditya Nath, Christopher K. Wikle, Scott H. Holan, Jennifer M. First" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Hurricane Helene caused severe inland flooding across Southern Appalachia in September 2024, raising questions about who evacuated and whether the reasons differed across counties. Surveys conducted after disasters can help answer these questions, but often rely on online panels without random sampling and have few respondents per county. We analyze a survey of 1,300 adults across 48 counties, with a median of 12 respondents per county, using a Bayesian spatial structural equation model. The model relates evacuation to threat perception, trust in warnings and protective action readiness, allowing their effects to vary spatially, and conditions on the variables used to…" />
+<meta name="twitter:description" property="og:description" content="Hurricane Helene caused severe inland flooding across Southern Appalachia in September 2024, raising questions about who evacuated and whether the reasons differed across counties. Surveys conducted after disasters can help answer these questions, but often rely on online panels without random sampling and have few respondents per county. We analyze a survey of 1,300 adults across 48 counties, with a median of 12 respondents per county, using a Bayesian spatial structural equation model. The model relates evacuation to threat perception, trust in warnings and protective action readiness, allowing their effects to vary spatially, and conditions on the variables used to…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.35724.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.35724.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Can a post-disaster survey see local differences? A Hurricane Helene case study combining Bayesian spatially varying latent effects and evacuation modeling" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jayaditya Nath, Christopher K. Wikle, Scott H. Holan, Jennifer M. First"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"Hurricane Helene caused severe inland flooding across Southern Appalachia in September 2024, raising questions about who evacuated and whether the reasons differed across counties. Surveys conducted after disasters can help answer these questions, but often rely on online panels without random sampling and have few respondents per county. We analyze a survey of 1,300 adults across 48 counties, with a median of 12 respondents per county, using a Bayesian spatial structural equation model. The model relates evacuation to threat perception, trust in warnings and protective action readiness, allowing their effects to vary spatially, and conditions on the variables used to…","headline":"Can a post-disaster survey see local differences? A Hurricane Helene case study combining Bayesian spatially varying latent effects and evacuation modeling","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.35724.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.35724.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Can a post-disaster survey see local differences? A Hurricane Helene case study combining Bayesian spatially varying latent effects and evacuation modeling</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Jayaditya Nath, Christopher K. Wikle, Scott H. Holan, Jennifer M. First
+      <span class="sep">&middot;</span>
+      stat.AP, stat.ME
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><div class="summary-box">Fits a Bayesian spatial latent effects model to survey data to assess county-level evacuation drivers.</div><h3>Abstract</h3>
+  <p>Hurricane Helene caused severe inland flooding across Southern Appalachia in September 2024, raising questions about who evacuated and whether the reasons differed across counties. Surveys conducted after disasters can help answer these questions, but often rely on online panels without random sampling and have few respondents per county. We analyze a survey of 1,300 adults across 48 counties, with a median of 12 respondents per county, using a Bayesian spatial structural equation model. The model relates evacuation to threat perception, trust in warnings and protective action readiness, allowing their effects to vary spatially, and conditions on the variables used to construct the survey weights. A simulation based on the survey itself shows that average effects of the latent factors on evacuation are recovered well, whereas small differences across counties are harder to recover. Conditioning also gives better calibrated credible intervals than weighting the likelihood under the simulated sampling mechanism. In the Helene data, protective action readiness is most strongly associated with evacuation and accounts for much of its association with warning information. Trust in warnings is negatively associated with evacuation after accounting for readiness and threat perception. We find little evidence of spatial variation in these relationships, which reflects what a survey of this design and size can detect rather than an absence of differences across counties.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.35724" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.35724" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Context in Periods, Not Steps: Training-Free Detrending for Zero-Shot Foundation Models in Solar and Load Forecasting</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Context in Periods, Not Steps: Training-Free Detrending for Zero-Shot Foundation Models in Solar and Load Forecasting" />
+<meta name="author" content="Sakib Mahtab Khandaker, Kayes Bin Yousuf, Ashik Ahmed" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Power systems increasingly need forecasts for newly commissioned solar plants and meters with little history, the cold-start setting where zero-shot time-series foundation models are attractive because they require no per-series training. Their accuracy on periodic energy signals has been uneven and unexplained; we explain it and turn it into usable tools. The explanation is a period-counting argument: by a classical averaging bound, the error of a calendar-agnostic forecaster is governed by the number of periods its context spans, not its length in time steps, falling inversely with the period count; four foundation models’ raw error follows this rate wherever a…" />
+<meta name="twitter:description" property="og:description" content="Power systems increasingly need forecasts for newly commissioned solar plants and meters with little history, the cold-start setting where zero-shot time-series foundation models are attractive because they require no per-series training. Their accuracy on periodic energy signals has been uneven and unexplained; we explain it and turn it into usable tools. The explanation is a period-counting argument: by a classical averaging bound, the error of a calendar-agnostic forecaster is governed by the number of periods its context spans, not its length in time steps, falling inversely with the period count; four foundation models’ raw error follows this rate wherever a…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37067.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37067.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Context in Periods, Not Steps: Training-Free Detrending for Zero-Shot Foundation Models in Solar and Load Forecasting" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Sakib Mahtab Khandaker, Kayes Bin Yousuf, Ashik Ahmed"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"Power systems increasingly need forecasts for newly commissioned solar plants and meters with little history, the cold-start setting where zero-shot time-series foundation models are attractive because they require no per-series training. Their accuracy on periodic energy signals has been uneven and unexplained; we explain it and turn it into usable tools. The explanation is a period-counting argument: by a classical averaging bound, the error of a calendar-agnostic forecaster is governed by the number of periods its context spans, not its length in time steps, falling inversely with the period count; four foundation models’ raw error follows this rate wherever a…","headline":"Context in Periods, Not Steps: Training-Free Detrending for Zero-Shot Foundation Models in Solar and Load Forecasting","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37067.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37067.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Context in Periods, Not Steps: Training-Free Detrending for Zero-Shot Foundation Models in Solar and Load Forecasting</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Sakib Mahtab Khandaker, Kayes Bin Yousuf, Ashik Ahmed
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><div class="summary-box">Provides period‑based context counting and simple detrending to enhance zero‑shot energy forecasting accuracy.</div><h3>Abstract</h3>
+  <p>Power systems increasingly need forecasts for newly commissioned solar plants and meters with little history, the cold-start setting where zero-shot time-series foundation models are attractive because they require no per-series training. Their accuracy on periodic energy signals has been uneven and unexplained; we explain it and turn it into usable tools. The explanation is a period-counting argument: by a classical averaging bound, the error of a calendar-agnostic forecaster is governed by the number of periods its context spans, not its length in time steps, falling inversely with the period count; four foundation models’ raw error follows this rate wherever a model lacks the relevant periodicity. Two usable results follow. First, context for zero-shot forecasting must be counted in periods, not steps: a benchmark holding the step count constant does not hold information constant and can invert model rankings. Second, an a-priori diagnostic predicts from raw accuracy alone which models benefit from the envelope, matching the outcome on 86% of cases. The remedy it points to, detrending by the known envelope (a clear-sky index for solar, a calendar profile for load), is a deliberately simple, already-known transform that nonetheless cuts short-context three-hour error by 27-46% across two energy domains and gives sharper, strictly non-negative probabilistic forecasts at short operational horizons, robust across eight climatic clusters. A decomposition into an envelope term the detrend removes and an adaptation gap that only training closes tells operators when a training-free forecast suffices. For zero-shot energy forecasting, context is counted in periods, not steps.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.37067" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.37067" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

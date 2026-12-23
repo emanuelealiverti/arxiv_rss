@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>TriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate ForecastingTriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate Forecasting</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="TriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate ForecastingTriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate Forecasting" />
+<meta name="author" content="Wonho Song, Sejin Myung, Hyungjoon Kim" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="TriTaP-Bench examines how training loss and country affect model selection for next-year effective tax rate (ETR) forecasting. We compare seven tuned models and TabPFN, a tabular foundation model, with simple baselines using Korean, US and Japanese listed firms. Fixed temporal splits support local, pooled and transfer evaluation, alongside comparisons of historical inputs and target-country training data. Transfer models are selected using source-country validation data. With financial ratios alone, absolute-error training improves 86% of model-evaluation cells. For boosted trees, the share of cells improving on the training-median baseline rises from 56% to 94%. TabPFN’s median prediction achieves lower mean absolute error…" />
+<meta name="twitter:description" property="og:description" content="TriTaP-Bench examines how training loss and country affect model selection for next-year effective tax rate (ETR) forecasting. We compare seven tuned models and TabPFN, a tabular foundation model, with simple baselines using Korean, US and Japanese listed firms. Fixed temporal splits support local, pooled and transfer evaluation, alongside comparisons of historical inputs and target-country training data. Transfer models are selected using source-country validation data. With financial ratios alone, absolute-error training improves 86% of model-evaluation cells. For boosted trees, the share of cells improving on the training-median baseline rises from 56% to 94%. TabPFN’s median prediction achieves lower mean absolute error…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37012.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37012.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="TriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate ForecastingTriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate Forecasting" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Wonho Song, Sejin Myung, Hyungjoon Kim"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"TriTaP-Bench examines how training loss and country affect model selection for next-year effective tax rate (ETR) forecasting. We compare seven tuned models and TabPFN, a tabular foundation model, with simple baselines using Korean, US and Japanese listed firms. Fixed temporal splits support local, pooled and transfer evaluation, alongside comparisons of historical inputs and target-country training data. Transfer models are selected using source-country validation data. With financial ratios alone, absolute-error training improves 86% of model-evaluation cells. For boosted trees, the share of cells improving on the training-median baseline rises from 56% to 94%. TabPFN’s median prediction achieves lower mean absolute error…","headline":"TriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate ForecastingTriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate Forecasting","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37012.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37012.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>TriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate ForecastingTriTaP-Bench: Loss Alignment and Cross-Country Generalisation in Effective Tax Rate Forecasting</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Wonho Song, Sejin Myung, Hyungjoon Kim
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><div class="summary-box">The paper evaluates and compares tabular forecasting models across countries for effective tax rate prediction.</div><h3>Abstract</h3>
+  <p>TriTaP-Bench examines how training loss and country affect model selection for next-year effective tax rate (ETR) forecasting. We compare seven tuned models and TabPFN, a tabular foundation model, with simple baselines using Korean, US and Japanese listed firms. Fixed temporal splits support local, pooled and transfer evaluation, alongside comparisons of historical inputs and target-country training data. Transfer models are selected using source-country validation data. With financial ratios alone, absolute-error training improves 86% of model-evaluation cells. For boosted trees, the share of cells improving on the training-median baseline rises from 56% to 94%. TabPFN’s median prediction achieves lower mean absolute error (MAE) than the best absolute-error-tuned model in 15 of 18 cells. Across the seven tuned models, one year of ETR history reduces MAE by 1.15 and 1.09 ETR percentage points for cash and GAAP ETR, respectively. Pooled training reduces average MAE in Japan and raises it in Korea and the US. Together, the comparisons identify when training-loss alignment revises the apparent disadvantage of a model and provide country-specific error estimates for model reuse.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.37012" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.37012" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

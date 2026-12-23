@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Collapsed Bayesian free-knot spline regression via data augmentation</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Collapsed Bayesian free-knot spline regression via data augmentation" />
+<meta name="author" content="Matthew C. Edwards" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Bayesian samplers for free-knot splines need tuned proposals and, beyond Gaussian data, either sample the coefficients alongside the knots or approximate their marginal likelihood. We place a $g$-prior with a hyper-$g$ prior on the coefficients, which then integrate out in closed form, so the sampler moves only the knots and $g$. Each knot is slice sampled between its neighbours, the exact support of its full conditional, so no step size is needed, and the number of knots changes by reversible jump with residual-weighted births and block moves for narrow features. P&#39;olya-Gamma variables, auxiliary mixtures, and normal mixtures for log-scale noise…" />
+<meta name="twitter:description" property="og:description" content="Bayesian samplers for free-knot splines need tuned proposals and, beyond Gaussian data, either sample the coefficients alongside the knots or approximate their marginal likelihood. We place a $g$-prior with a hyper-$g$ prior on the coefficients, which then integrate out in closed form, so the sampler moves only the knots and $g$. Each knot is slice sampled between its neighbours, the exact support of its full conditional, so no step size is needed, and the number of knots changes by reversible jump with residual-weighted births and block moves for narrow features. P&#39;olya-Gamma variables, auxiliary mixtures, and normal mixtures for log-scale noise…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36070.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36070.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Collapsed Bayesian free-knot spline regression via data augmentation" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Matthew C. Edwards"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"Bayesian samplers for free-knot splines need tuned proposals and, beyond Gaussian data, either sample the coefficients alongside the knots or approximate their marginal likelihood. We place a $g$-prior with a hyper-$g$ prior on the coefficients, which then integrate out in closed form, so the sampler moves only the knots and $g$. Each knot is slice sampled between its neighbours, the exact support of its full conditional, so no step size is needed, and the number of knots changes by reversible jump with residual-weighted births and block moves for narrow features. P\u0026#39;olya-Gamma variables, auxiliary mixtures, and normal mixtures for log-scale noise…","headline":"Collapsed Bayesian free-knot spline regression via data augmentation","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36070.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.36070.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Collapsed Bayesian free-knot spline regression via data augmentation</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Matthew C. Edwards
+      <span class="sep">&middot;</span>
+      stat.CO, stat.ME
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces data‑augmentation MCMC for Bayesian free‑knot spline regression, enabling efficient knot and coefficient sampling.</div><h3>Abstract</h3>
+  <p>Bayesian samplers for free-knot splines need tuned proposals and, beyond Gaussian data, either sample the coefficients alongside the knots or approximate their marginal likelihood. We place a $g$-prior with a hyper-$g$ prior on the coefficients, which then integrate out in closed form, so the sampler moves only the knots and $g$. Each knot is slice sampled between its neighbours, the exact support of its full conditional, so no step size is needed, and the number of knots changes by reversible jump with residual-weighted births and block moves for narrow features. P'olya-Gamma variables, auxiliary mixtures, and normal mixtures for log-scale noise extend the closed form to binary, count, survival, volatility, and spectral data. The augmentation is exact for binary and negative binomial data, and the mixture approximations elsewhere can be checked by importance reweighting. We relate under-coverage to the logarithmic cost of a knot, and lower that cost by a fractional penalty for spectra. In simulations the credible bands have close to nominal coverage in most settings, and where the curve has a jump or a narrow feature they contain the whole curve far more often than those of penalised splines. For gravitational-wave detector noise, one free-knot spline represents the broadband noise and the narrow spectral lines, and whitens held-out LIGO data to within sampling error away from the lines. On single segments its bands are better calibrated than those of BayesLine, at about a twentieth of the run time, with somewhat larger errors. The methods are in the R package freebie.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.36070" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.36070" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

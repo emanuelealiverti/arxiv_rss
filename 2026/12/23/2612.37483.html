@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Statistical Inference for Conditional Group Fairness via Adaptive-Bandwidth MMD</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Statistical Inference for Conditional Group Fairness via Adaptive-Bandwidth MMD" />
+<meta name="author" content="Youwu Lin, Cenfa Lu" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Assessing conditional group fairness is essential for the responsible use of algorithmic decision systems. However, audits based on conditional means can overlook substantial distributional disparities, while statistical significance alone cannot establish whether such disparities exceed practically acceptable thresholds. Reliable auditing therefore requires both distributional discrepancy measures and valid statistical inference. Maximum mean discrepancy (MMD) provides a natural measure of distributional disparity, but inference is complicated by the estimation of kernel bandwidths and, where applicable, stratum weights from the same evaluation sample. We develop a unified inferential framework for conditional group fairness via adaptive-bandwidth MMD. We establish a regime-dependent dichotomy in…" />
+<meta name="twitter:description" property="og:description" content="Assessing conditional group fairness is essential for the responsible use of algorithmic decision systems. However, audits based on conditional means can overlook substantial distributional disparities, while statistical significance alone cannot establish whether such disparities exceed practically acceptable thresholds. Reliable auditing therefore requires both distributional discrepancy measures and valid statistical inference. Maximum mean discrepancy (MMD) provides a natural measure of distributional disparity, but inference is complicated by the estimation of kernel bandwidths and, where applicable, stratum weights from the same evaluation sample. We develop a unified inferential framework for conditional group fairness via adaptive-bandwidth MMD. We establish a regime-dependent dichotomy in…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37483.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37483.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-23T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Statistical Inference for Conditional Group Fairness via Adaptive-Bandwidth MMD" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Youwu Lin, Cenfa Lu"},"dateModified":"2026-12-23T00:00:00+01:00","datePublished":"2026-12-23T00:00:00+01:00","description":"Assessing conditional group fairness is essential for the responsible use of algorithmic decision systems. However, audits based on conditional means can overlook substantial distributional disparities, while statistical significance alone cannot establish whether such disparities exceed practically acceptable thresholds. Reliable auditing therefore requires both distributional discrepancy measures and valid statistical inference. Maximum mean discrepancy (MMD) provides a natural measure of distributional disparity, but inference is complicated by the estimation of kernel bandwidths and, where applicable, stratum weights from the same evaluation sample. We develop a unified inferential framework for conditional group fairness via adaptive-bandwidth MMD. We establish a regime-dependent dichotomy in…","headline":"Statistical Inference for Conditional Group Fairness via Adaptive-Bandwidth MMD","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37483.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/23/2612.37483.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Statistical Inference for Conditional Group Fairness via Adaptive-Bandwidth MMD</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Youwu Lin, Cenfa Lu
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      23 Dec 2026
+    </div>
+  </div><h3>Abstract</h3>
+  <p>Assessing conditional group fairness is essential for the responsible use of algorithmic decision systems. However, audits based on conditional means can overlook substantial distributional disparities, while statistical significance alone cannot establish whether such disparities exceed practically acceptable thresholds. Reliable auditing therefore requires both distributional discrepancy measures and valid statistical inference. Maximum mean discrepancy (MMD) provides a natural measure of distributional disparity, but inference is complicated by the estimation of kernel bandwidths and, where applicable, stratum weights from the same evaluation sample. We develop a unified inferential framework for conditional group fairness via adaptive-bandwidth MMD. We establish a regime-dependent dichotomy in the effects of bandwidth and weight estimation. Under fixed alternatives, these estimation effects can alter the first-order asymptotic variance, whereas under exact conditional fairness, the adaptive estimator remains asymptotically equivalent to its oracle counterpart. We construct consistent plug-in variance estimators and establish nonparametric bootstrap consistency under fixed alternatives. We further develop a finite-sample exact permutation test for conditional fairness and one-sided confidence bounds for detecting violations and certifying approximate fairness. Simulations demonstrate substantial inferential distortions when estimation uncertainty is ignored. Audits across four benchmark datasets reveal persistent distributional disparities despite substantial reductions in conditional mean differences, highlighting the importance of distributional fairness auditing in algorithmic decision-making.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.37483" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.37483" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
