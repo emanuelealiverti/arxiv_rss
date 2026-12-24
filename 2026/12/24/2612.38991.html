@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Reusing Samples for the Knockout-Tournament-Type Ranking and Selection Procedures</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Reusing Samples for the Knockout-Tournament-Type Ranking and Selection Procedures" />
+<meta name="author" content="Song Huang, Ying Zhong, Guangxin Jiang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Ranking and selection (R&amp;S) concerns selecting the best alternative from a finite set of alternatives, where the means are unknown and can only be estimated by conducting simulation experiments. For large-scale R&amp;S problems, knockout-tournament (KT)-type procedures are well known because they achieve sample-rate optimality, an important measure of a procedure’s efficiency in solving large-scale problems. However, these procedures suffer from a major drawback. Specifically, existing KT-type procedures conduct the selection in a round-wise manner and exclude the samples collected in earlier rounds from subsequent elimination comparisons, which can lead to a substantial waste of sampling effort. This is because their…" />
+<meta name="twitter:description" property="og:description" content="Ranking and selection (R&amp;S) concerns selecting the best alternative from a finite set of alternatives, where the means are unknown and can only be estimated by conducting simulation experiments. For large-scale R&amp;S problems, knockout-tournament (KT)-type procedures are well known because they achieve sample-rate optimality, an important measure of a procedure’s efficiency in solving large-scale problems. However, these procedures suffer from a major drawback. Specifically, existing KT-type procedures conduct the selection in a round-wise manner and exclude the samples collected in earlier rounds from subsequent elimination comparisons, which can lead to a substantial waste of sampling effort. This is because their…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/24/2612.38991.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/24/2612.38991.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-24T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-24T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Reusing Samples for the Knockout-Tournament-Type Ranking and Selection Procedures" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Song Huang, Ying Zhong, Guangxin Jiang"},"dateModified":"2026-12-24T00:00:00+01:00","datePublished":"2026-12-24T00:00:00+01:00","description":"Ranking and selection (R\u0026amp;S) concerns selecting the best alternative from a finite set of alternatives, where the means are unknown and can only be estimated by conducting simulation experiments. For large-scale R\u0026amp;S problems, knockout-tournament (KT)-type procedures are well known because they achieve sample-rate optimality, an important measure of a procedure’s efficiency in solving large-scale problems. However, these procedures suffer from a major drawback. Specifically, existing KT-type procedures conduct the selection in a round-wise manner and exclude the samples collected in earlier rounds from subsequent elimination comparisons, which can lead to a substantial waste of sampling effort. This is because their…","headline":"Reusing Samples for the Knockout-Tournament-Type Ranking and Selection Procedures","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/24/2612.38991.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/24/2612.38991.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Reusing Samples for the Knockout-Tournament-Type Ranking and Selection Procedures</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Song Huang, Ying Zhong, Guangxin Jiang
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      24 Dec 2026
+    </div>
+  </div><div class="summary-box">Extends knockout-tournament ranking procedures to reuse samples while preserving selection error control.</div><h3>Abstract</h3>
+  <p>Ranking and selection (R&amp;S) concerns selecting the best alternative from a finite set of alternatives, where the means are unknown and can only be estimated by conducting simulation experiments. For large-scale R&amp;S problems, knockout-tournament (KT)-type procedures are well known because they achieve sample-rate optimality, an important measure of a procedure’s efficiency in solving large-scale problems. However, these procedures suffer from a major drawback. Specifically, existing KT-type procedures conduct the selection in a round-wise manner and exclude the samples collected in earlier rounds from subsequent elimination comparisons, which can lead to a substantial waste of sampling effort. This is because their selection error control is provided only for the single realized opponent faced by the best alternative in each round, and reusing historical samples would introduce selection bias and conditional dependence. We resolve this issue by extending the selection error control from the single realized opponent to the entire set of potential opponents of the best alternative in each round, so that the selection error control holds against every potential opponent, independent of which opponent is realized. Building on this idea, we develop the sample-reuse fixed-precision KT (SR-FPKT) procedure and the sample-reuse fixed-budget KT (SR-FBKT) procedure for the fixed-precision formulation and the fixed-budget formulation, respectively. We prove that both procedures preserve sample-rate optimality despite reusing historical samples, and establish tighter theoretical performance bounds than their non-reusing counterparts. Comprehensive numerical experiments confirm that the proposed procedures are highly competitive in practice.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.38991" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.38991" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
