@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Pair-Restricted Lipschitz Regression on Trajectory Spaces</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Pair-Restricted Lipschitz Regression on Trajectory Spaces" />
+<meta name="author" content="Roger Arnau, Enrique A. Sánchez Pérez, Sergi Sanjuan" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="We develop a mathematical framework for Lipschitz regression on trajectory spaces in which the Lipschitz condition is imposed only on a prescribed family of pairs of observations. To this end, we consider weighted pseudometrics on trajectories whose states belong to an arbitrary pseudometric space and establish conditions under which Lipschitz predictors defined on numerical representations of trajectories induce Lipschitz predictors on the original trajectory space. We formulate a convex variational problem that balances fidelity to the observed responses against Lipschitz regularity on the selected pairs, establish existence and uniqueness results and analyse the effect of the loss function on exact…" />
+<meta name="twitter:description" property="og:description" content="We develop a mathematical framework for Lipschitz regression on trajectory spaces in which the Lipschitz condition is imposed only on a prescribed family of pairs of observations. To this end, we consider weighted pseudometrics on trajectories whose states belong to an arbitrary pseudometric space and establish conditions under which Lipschitz predictors defined on numerical representations of trajectories induce Lipschitz predictors on the original trajectory space. We formulate a convex variational problem that balances fidelity to the observed responses against Lipschitz regularity on the selected pairs, establish existence and uniqueness results and analyse the effect of the loss function on exact…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2611.28936.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2611.28936.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-25T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-25T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Pair-Restricted Lipschitz Regression on Trajectory Spaces" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Roger Arnau, Enrique A. Sánchez Pérez, Sergi Sanjuan"},"dateModified":"2026-12-25T00:00:00+01:00","datePublished":"2026-12-25T00:00:00+01:00","description":"We develop a mathematical framework for Lipschitz regression on trajectory spaces in which the Lipschitz condition is imposed only on a prescribed family of pairs of observations. To this end, we consider weighted pseudometrics on trajectories whose states belong to an arbitrary pseudometric space and establish conditions under which Lipschitz predictors defined on numerical representations of trajectories induce Lipschitz predictors on the original trajectory space. We formulate a convex variational problem that balances fidelity to the observed responses against Lipschitz regularity on the selected pairs, establish existence and uniqueness results and analyse the effect of the loss function on exact…","headline":"Pair-Restricted Lipschitz Regression on Trajectory Spaces","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2611.28936.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2611.28936.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Pair-Restricted Lipschitz Regression on Trajectory Spaces</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-high">high</span>
+      Roger Arnau, Enrique A. Sánchez Pérez, Sergi Sanjuan
+      <span class="sep">&middot;</span>
+      stat.ME, stat.TH
+      <span class="sep">&middot;</span>
+      25 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduce a convex variational framework for Lipschitz regression on trajectory spaces with global–local regularity.</div><h3>Abstract</h3>
+  <p>We develop a mathematical framework for Lipschitz regression on trajectory spaces in which the Lipschitz condition is imposed only on a prescribed family of pairs of observations. To this end, we consider weighted pseudometrics on trajectories whose states belong to an arbitrary pseudometric space and establish conditions under which Lipschitz predictors defined on numerical representations of trajectories induce Lipschitz predictors on the original trajectory space. We formulate a convex variational problem that balances fidelity to the observed responses against Lipschitz regularity on the selected pairs, establish existence and uniqueness results and analyse the effect of the loss function on exact interpolation. For a prescribed Lipschitz bound, we prove that retaining only the inequalities violated by the observed responses preserves the set of minimisers for every response vector and every finite convex loss with a unique minimum at zero if and only if every connected component of the graph determined by the family of pairs is complete. This characterisation also yields an exact reduction of constraints in the penalised formulation. To address prediction problems involving grouped longitudinal data, the pair-restricted formulation lets us distinguish global regularity, across groups, from regularity within each group. By combining the corresponding McShane–Whitney extensions, we construct a global–local regression model, establish bounds on its Lipschitz regularity and develop an online procedure for incorporating new observations without modifying the previously fitted values or increasing their Lipschitz bounds.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2611.28936" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2611.28936" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

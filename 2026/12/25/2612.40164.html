@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>A Predictive Sign-Aligned Frequency-Severity Model for Insurance Losses</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="A Predictive Sign-Aligned Frequency-Severity Model for Insurance Losses" />
+<meta name="author" content="Qian Tang, Zhiwei Tong, Boxiang Wang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Insurers that use predictive models in ratemaking may be asked by regulators to explain why a covariate should increase or decrease claim frequency and severity. This is particularly challenging for climate-related losses, as extreme weather events are becoming more frequent and more severe, yet limited loss data make accurate estimation difficult. It is standard practice to estimate the frequency and severity components separately. However, doing so may yield estimated coefficients that contradict the underlying physical mechanism or established studies of the loss. We propose the sign-aligned frequency-severity (SAFE) model, which maintains the frequency-severity framework and is both transparent and reproducible,…" />
+<meta name="twitter:description" property="og:description" content="Insurers that use predictive models in ratemaking may be asked by regulators to explain why a covariate should increase or decrease claim frequency and severity. This is particularly challenging for climate-related losses, as extreme weather events are becoming more frequent and more severe, yet limited loss data make accurate estimation difficult. It is standard practice to estimate the frequency and severity components separately. However, doing so may yield estimated coefficients that contradict the underlying physical mechanism or established studies of the loss. We propose the sign-aligned frequency-severity (SAFE) model, which maintains the frequency-severity framework and is both transparent and reproducible,…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40164.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40164.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-25T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-25T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="A Predictive Sign-Aligned Frequency-Severity Model for Insurance Losses" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Qian Tang, Zhiwei Tong, Boxiang Wang"},"dateModified":"2026-12-25T00:00:00+01:00","datePublished":"2026-12-25T00:00:00+01:00","description":"Insurers that use predictive models in ratemaking may be asked by regulators to explain why a covariate should increase or decrease claim frequency and severity. This is particularly challenging for climate-related losses, as extreme weather events are becoming more frequent and more severe, yet limited loss data make accurate estimation difficult. It is standard practice to estimate the frequency and severity components separately. However, doing so may yield estimated coefficients that contradict the underlying physical mechanism or established studies of the loss. We propose the sign-aligned frequency-severity (SAFE) model, which maintains the frequency-severity framework and is both transparent and reproducible,…","headline":"A Predictive Sign-Aligned Frequency-Severity Model for Insurance Losses","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40164.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40164.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>A Predictive Sign-Aligned Frequency-Severity Model for Insurance Losses</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Qian Tang, Zhiwei Tong, Boxiang Wang
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      25 Dec 2026
+    </div>
+  </div><div class="summary-box">Estimates frequency and severity of insurance losses with a sign‑aligned penalty enforcing user‑specified coefficient sign relationships.</div><h3>Abstract</h3>
+  <p>Insurers that use predictive models in ratemaking may be asked by regulators to explain why a covariate should increase or decrease claim frequency and severity. This is particularly challenging for climate-related losses, as extreme weather events are becoming more frequent and more severe, yet limited loss data make accurate estimation difficult. It is standard practice to estimate the frequency and severity components separately. However, doing so may yield estimated coefficients that contradict the underlying physical mechanism or established studies of the loss. We propose the sign-aligned frequency-severity (SAFE) model, which maintains the frequency-severity framework and is both transparent and reproducible, while also accommodating directional knowledge. Before the model is fitted, the user specifies whether a covariate is expected to have the same sign or opposite signs in the frequency and severity components. We call this the expected sign relationship, and the model is estimated with a sign-aligned penalty on the pairs of coefficients that contradict it. The strength of the penalty is selected by cross-validation. We develop an efficient alternating minimization algorithm for model estimation and establish the stationarity of its accumulation points under suitable conditions. In our simulations, SAFE achieves smaller errors in both the coefficient estimates and the predicted losses than the frequency-severity model with the two components estimated separately, even when the expected sign relationships are partly wrong. In an application to property insurance losses, most of which arise from weather-related perils, SAFE removes a misaligned pair of coefficients and has significantly smaller prediction errors on the log scale than the frequency-severity model, XGBoost, and HDtweedie. Although motivated by climate risk, SAFE also applies to general insurance losses.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.40164" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.40164" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

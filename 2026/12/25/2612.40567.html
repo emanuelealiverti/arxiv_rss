@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Leave-One-Out Testing by Betting</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Leave-One-Out Testing by Betting" />
+<meta name="author" content="Francesco Orabona" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Testing by betting turns a hypothesis test into a game: the bets cannot gain money in expectation under the null hypothesis, so a large final wealth is evidence against it. In this framework, the bets are usually sequential. Instead, I consider the case in which the whole sample is available at once and the goal is to test if independent observations have mean zero, against a positive mean. Building on the leave-one-out approach of Zhu and Duchi (\href{https://arxiv.org/abs/2609.05360}{arXiv:2609.05360}), I introduce the leave-one-out betting game where the bet on each observation can use all the others and only the final wealth…" />
+<meta name="twitter:description" property="og:description" content="Testing by betting turns a hypothesis test into a game: the bets cannot gain money in expectation under the null hypothesis, so a large final wealth is evidence against it. In this framework, the bets are usually sequential. Instead, I consider the case in which the whole sample is available at once and the goal is to test if independent observations have mean zero, against a positive mean. Building on the leave-one-out approach of Zhu and Duchi (\href{https://arxiv.org/abs/2609.05360}{arXiv:2609.05360}), I introduce the leave-one-out betting game where the bet on each observation can use all the others and only the final wealth…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40567.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40567.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-25T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-25T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Leave-One-Out Testing by Betting" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Francesco Orabona"},"dateModified":"2026-12-25T00:00:00+01:00","datePublished":"2026-12-25T00:00:00+01:00","description":"Testing by betting turns a hypothesis test into a game: the bets cannot gain money in expectation under the null hypothesis, so a large final wealth is evidence against it. In this framework, the bets are usually sequential. Instead, I consider the case in which the whole sample is available at once and the goal is to test if independent observations have mean zero, against a positive mean. Building on the leave-one-out approach of Zhu and Duchi (\\href{https://arxiv.org/abs/2609.05360}{arXiv:2609.05360}), I introduce the leave-one-out betting game where the bet on each observation can use all the others and only the final wealth…","headline":"Leave-One-Out Testing by Betting","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40567.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/25/2612.40567.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Leave-One-Out Testing by Betting</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Francesco Orabona
+      <span class="sep">&middot;</span>
+      stat.ME, stat.TH
+      <span class="sep">&middot;</span>
+      25 Dec 2026
+    </div>
+  </div><div class="summary-box">Introduces leave‑one‑out betting tests that achieve exact size and optimal worst‑case power for bounded observations.</div><h3>Abstract</h3>
+  <p>Testing by betting turns a hypothesis test into a game: the bets cannot gain money in expectation under the null hypothesis, so a large final wealth is evidence against it. In this framework, the bets are usually sequential. Instead, I consider the case in which the whole sample is available at once and the goal is to test if independent observations have mean zero, against a positive mean. Building on the leave-one-out approach of Zhu and Duchi (\href{https://arxiv.org/abs/2609.05360}{arXiv:2609.05360}), I introduce the leave-one-out betting game where the bet on each observation can use all the others and only the final wealth is constrained. For observations in a known interval, a classical result implies that this game gives \emph{all} the tests with exact size that do not depend on the order of the sample. Then, I show that using the upper bound and randomizing the method of Zhu and Duchi gives a test with exact size and the best worst-case power, which I call LOOT-Bets. If the upper bound is unknown, I show how to randomize a test of Zhu and Duchi to increase its power. I prove that both randomized tests are admissible. Moreover, LOOT-Bets is the only choice of the leave-one-out bets that is admissible, optimal on binary observations, never less likely to reject when the level increases, and never more powerful when we add to the observations some noise that preserves their mean. Inverting LOOT-Bets gives a confidence interval for the mean of a bounded random variable, which generalizes the randomized Clopper–Pearson interval, with exact coverage for any mean strictly inside the known interval and, for i.i.d.\ observations, optimal asymptotic width. In my simulations, with sample sizes from $10$ to $10^5$, its mean width was smaller than the ones of three state-of-the-art methods in all the $63$ settings I tried.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.40567" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.40567" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
