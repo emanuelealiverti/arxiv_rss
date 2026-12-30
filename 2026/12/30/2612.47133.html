@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Exact Probability Powering from Samples Alone at the Collision Scale</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Exact Probability Powering from Samples Alone at the Collision Scale" />
+<meta name="author" content="Xianquan Yan, Kehan Liu, Zhaoyun Chen, Kenji Kawaguchi, Ching Hua Lee" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection sampling keeps an outcome when $k$ fresh samples agree. It is exact but needs $\Theta(n^{k-1})$ samples on average for $n$ equally likely outcomes. Returning the first outcome to appear $k$ times needs only $\Theta(n^{1-1/k})$ samples but can be biased on nonuniform inputs. We show that exact sampling is possible at this collision scale. We construct…" />
+<meta name="twitter:description" property="og:description" content="How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection sampling keeps an outcome when $k$ fresh samples agree. It is exact but needs $\Theta(n^{k-1})$ samples on average for $n$ equally likely outcomes. Returning the first outcome to appear $k$ times needs only $\Theta(n^{1-1/k})$ samples but can be biased on nonuniform inputs. We show that exact sampling is possible at this collision scale. We construct…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.47133.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.47133.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Exact Probability Powering from Samples Alone at the Collision Scale" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Xianquan Yan, Kehan Liu, Zhaoyun Chen, Kenji Kawaguchi, Ching Hua Lee"},"dateModified":"2026-12-30T00:00:00+01:00","datePublished":"2026-12-30T00:00:00+01:00","description":"How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \\geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection sampling keeps an outcome when $k$ fresh samples agree. It is exact but needs $\\Theta(n^{k-1})$ samples on average for $n$ equally likely outcomes. Returning the first outcome to appear $k$ times needs only $\\Theta(n^{1-1/k})$ samples but can be biased on nonuniform inputs. We show that exact sampling is possible at this collision scale. We construct…","headline":"Exact Probability Powering from Samples Alone at the Collision Scale","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.47133.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.47133.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Exact Probability Powering from Samples Alone at the Collision Scale</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Xianquan Yan, Kehan Liu, Zhaoyun Chen, Kenji Kawaguchi, Ching Hua Lee
+      <span class="sep">&middot;</span>
+      stat.CO
+      <span class="sep">&middot;</span>
+      30 Dec 2026
+    </div>
+  </div><div class="summary-box">Constructs an exact Collision‑map CFTP sampler that draws outcomes with probability proportional to p_i^k using only samples.</div><h3>Abstract</h3>
+  <p>How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection sampling keeps an outcome when $k$ fresh samples agree. It is exact but needs $\Theta(n^{k-1})$ samples on average for $n$ equally likely outcomes. Returning the first outcome to appear $k$ times needs only $\Theta(n^{1-1/k})$ samples but can be biased on nonuniform inputs. We show that exact sampling is possible at this collision scale. We construct a random map from the first $k$-fold collision and the other outcomes observed before it, and prove that the map preserves the target distribution. Our sampler, Collision-map CFTP, composes independent maps backward in time until all starting labels yield the same output. It requires no knowledge of the support, which may be countably infinite. Every sampler that is exact for every input distribution must observe its output at least $k$ times before returning it. The expected waiting time for the first $k$-fold collision therefore gives a lower bound. Our expected cost matches this bound on every input up to a factor depending only on $k$. For $k=2$, the factor is below $11$ and tends to $8/3$ on large uniform inputs. With about a million equally likely outcomes, our sampler uses about 3,400 samples per output, compared with 2,100,000 for rejection. At $k=4$ on empirical distributions of language-model answers, the ratio of mean generation costs for rejection and our sampler ranges from 16 to 384 across the settings tested. All theorems are formally verified in Lean 4.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.47133" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.47133" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

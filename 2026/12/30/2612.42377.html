@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>How Wrong Can the Standard Error of Cross-Validation Be? Sharp Bounds for Fitting, Choosing, and Testing on the Same Labels</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="How Wrong Can the Standard Error of Cross-Validation Be? Sharp Bounds for Fitting, Choosing, and Testing on the Same Labels" />
+<meta name="author" content="Honghui Du, Zhiguang Liu, Xin Li, Binyao Guo" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="The same few labels are often used to fit an update of a deployed model, to choose among its versions, and to show that the result is better than the old model. $K$-fold cross-validation (CV) allows this, but the errors of its folds are correlated, which the naive standard error ignores. How far can CV be from the true performance of the models it tests? We determine the largest possible ratio of its root mean squared error to the naive standard error, over all distributions and all learning algorithms that do not know the folds, including any choices they make,…" />
+<meta name="twitter:description" property="og:description" content="The same few labels are often used to fit an update of a deployed model, to choose among its versions, and to show that the result is better than the old model. $K$-fold cross-validation (CV) allows this, but the errors of its folds are correlated, which the naive standard error ignores. How far can CV be from the true performance of the models it tests? We determine the largest possible ratio of its root mean squared error to the naive standard error, over all distributions and all learning algorithms that do not know the folds, including any choices they make,…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.42377.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.42377.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-30T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-30T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How Wrong Can the Standard Error of Cross-Validation Be? Sharp Bounds for Fitting, Choosing, and Testing on the Same Labels" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Honghui Du, Zhiguang Liu, Xin Li, Binyao Guo"},"dateModified":"2026-12-30T00:00:00+01:00","datePublished":"2026-12-30T00:00:00+01:00","description":"The same few labels are often used to fit an update of a deployed model, to choose among its versions, and to show that the result is better than the old model. $K$-fold cross-validation (CV) allows this, but the errors of its folds are correlated, which the naive standard error ignores. How far can CV be from the true performance of the models it tests? We determine the largest possible ratio of its root mean squared error to the naive standard error, over all distributions and all learning algorithms that do not know the folds, including any choices they make,…","headline":"How Wrong Can the Standard Error of Cross-Validation Be? Sharp Bounds for Fitting, Choosing, and Testing on the Same Labels","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.42377.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/30/2612.42377.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>How Wrong Can the Standard Error of Cross-Validation Be? Sharp Bounds for Fitting, Choosing, and Testing on the Same Labels</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Honghui Du, Zhiguang Liu, Xin Li, Binyao Guo
+      <span class="sep">&middot;</span>
+      stat.ME, stat.TH
+      <span class="sep">&middot;</span>
+      30 Dec 2026
+    </div>
+  </div><div class="summary-box">The paper derives worst‑case bounds on cross‑validation error relative to its naive standard error, providing error‑bar factors for model comparison.</div><h3>Abstract</h3>
+  <p>The same few labels are often used to fit an update of a deployed model, to choose among its versions, and to show that the result is better than the old model. $K$-fold cross-validation (CV) allows this, but the errors of its folds are correlated, which the naive standard error ignores. How far can CV be from the true performance of the models it tests? We determine the largest possible ratio of its root mean squared error to the naive standard error, over all distributions and all learning algorithms that do not know the folds, including any choices they make, for every number and size of folds and every number of repetitions. Used as a factor, it insures an error bar against the worst learner, cheaply for few folds and many repetitions: it is 1.18 for three large folds and ten repetitions. The popular corrected $t$-test has no such guarantee: its standard error can be zero where the naive one is right, and with ten folds it fails after choosing the best of 300 trained models. But an error bar is not a test. For three or more large folds, the interval with this factor exceeds its level for some learners at every level, and every factor below $\sqrt K$ fails at small enough levels, however often CV is repeated, because a version that is lucky on the whole sample wins in every fold. This failure is the price of ignoring the order of the labels. If each fold tests a model fitted to earlier folds, the usual quantile suffices for every learner in the limit, and we give a test whose level holds in finite samples. If updates are deployed only when this test, with five folds, confirms their gain, the average gain over 187 settings is a fifth larger than with one test on half of the labels, for about three times as many fits.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.42377" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.42377" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
