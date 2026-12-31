@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Certified Structural Reliability Theory- Part II: Certification Mechanisms</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Certified Structural Reliability Theory- Part II: Certification Mechanisms" />
+<meta name="author" content="Mohsen Rashki" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Part I of this series develops the theory that determines what a reliability analysis can and cannot claim. It establishes the mathematical foundations for shifting structural reliability analysis from algorithmic efficiency alone to certificate-based analysis. In that analysis, a justified certificate bounds (deterministically or probabilistically) the discrepancy between a computational model and the true performance function. Consequently, a certified reliability analysis generally produces a probability interval rather than a single probability estimate. Part II translates this theory into practice. It introduces a systematic workflow that converts engineering knowledge into an admissible class of performance functions, derives certificates from available evidence,…" />
+<meta name="twitter:description" property="og:description" content="Part I of this series develops the theory that determines what a reliability analysis can and cannot claim. It establishes the mathematical foundations for shifting structural reliability analysis from algorithmic efficiency alone to certificate-based analysis. In that analysis, a justified certificate bounds (deterministically or probabilistically) the discrepancy between a computational model and the true performance function. Consequently, a certified reliability analysis generally produces a probability interval rather than a single probability estimate. Part II translates this theory into practice. It introduces a systematic workflow that converts engineering knowledge into an admissible class of performance functions, derives certificates from available evidence,…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.48667.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.48667.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-31T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Certified Structural Reliability Theory- Part II: Certification Mechanisms" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mohsen Rashki"},"dateModified":"2026-12-31T00:00:00+01:00","datePublished":"2026-12-31T00:00:00+01:00","description":"Part I of this series develops the theory that determines what a reliability analysis can and cannot claim. It establishes the mathematical foundations for shifting structural reliability analysis from algorithmic efficiency alone to certificate-based analysis. In that analysis, a justified certificate bounds (deterministically or probabilistically) the discrepancy between a computational model and the true performance function. Consequently, a certified reliability analysis generally produces a probability interval rather than a single probability estimate. Part II translates this theory into practice. It introduces a systematic workflow that converts engineering knowledge into an admissible class of performance functions, derives certificates from available evidence,…","headline":"Certified Structural Reliability Theory- Part II: Certification Mechanisms","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.48667.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.48667.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Certified Structural Reliability Theory- Part II: Certification Mechanisms</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Mohsen Rashki
+      <span class="sep">&middot;</span>
+      stat.ME
+      <span class="sep">&middot;</span>
+      31 Dec 2026
+    </div>
+  </div><div class="summary-box">Develops certification mechanisms for guaranteed failure probability bounds in structural reliability analysis.</div><h3>Abstract</h3>
+  <p>Part I of this series develops the theory that determines what a reliability analysis can and cannot claim. It establishes the mathematical foundations for shifting structural reliability analysis from algorithmic efficiency alone to certificate-based analysis. In that analysis, a justified certificate bounds (deterministically or probabilistically) the discrepancy between a computational model and the true performance function. Consequently, a certified reliability analysis generally produces a probability interval rather than a single probability estimate. Part II translates this theory into practice. It introduces a systematic workflow that converts engineering knowledge into an admissible class of performance functions, derives certificates from available evidence, and establishes (deterministic or probabilistic) guaranteed failure-probability bounds. Six general certification mechanisms are developed to cover a wide range of engineering problems that support a library of certified methods for reliability analysis. We also show how different certification mechanisms can be combined into deterministic, probabilistic, or hybrid schemes, and introduce the concept of anchoring: using evaluated points to constrain the admissible performance functions and thereby reduce the width of deterministic failure-probability bound. In this respect, anchoring plays a role in deterministic certification analogous to that of sampling in probabilistic certification or active learning in surrogate-based reliability analysis. Together, these contributions provide a comprehensive yet extensible framework for reliability analysis with guaranteed failure-probability bounds across engineering domains.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.48667" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.48667" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

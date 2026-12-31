@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Identifiable Learning from Positive and Unlabeled Data via a Block Additive Density Ratio Model</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Identifiable Learning from Positive and Unlabeled Data via a Block Additive Density Ratio Model" />
+<meta name="author" content="Chenyang Li, Wangli Xu, Peijun Sang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Under the density ratio framework, positive and unlabeled learning aims to identify the mixture proportion and the density ratio function from labeled positive observations and an unlabeled sample, but neither is generally identifiable without additional assumptions. Existing identifiable density ratio models often impose restrictive linear or additive structures that cannot capture complex interactions among covariates. In this paper, we propose a block additive density ratio model that allows nonlinear interactions within covariate blocks while preserving identifiability. We establish identifiability under suitable conditions without requiring prior knowledge of the block partition. We further prove that the model assumption is sharp for…" />
+<meta name="twitter:description" property="og:description" content="Under the density ratio framework, positive and unlabeled learning aims to identify the mixture proportion and the density ratio function from labeled positive observations and an unlabeled sample, but neither is generally identifiable without additional assumptions. Existing identifiable density ratio models often impose restrictive linear or additive structures that cannot capture complex interactions among covariates. In this paper, we propose a block additive density ratio model that allows nonlinear interactions within covariate blocks while preserving identifiability. We establish identifiability under suitable conditions without requiring prior knowledge of the block partition. We further prove that the model assumption is sharp for…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47769.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47769.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-31T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Identifiable Learning from Positive and Unlabeled Data via a Block Additive Density Ratio Model" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Chenyang Li, Wangli Xu, Peijun Sang"},"dateModified":"2026-12-31T00:00:00+01:00","datePublished":"2026-12-31T00:00:00+01:00","description":"Under the density ratio framework, positive and unlabeled learning aims to identify the mixture proportion and the density ratio function from labeled positive observations and an unlabeled sample, but neither is generally identifiable without additional assumptions. Existing identifiable density ratio models often impose restrictive linear or additive structures that cannot capture complex interactions among covariates. In this paper, we propose a block additive density ratio model that allows nonlinear interactions within covariate blocks while preserving identifiability. We establish identifiability under suitable conditions without requiring prior knowledge of the block partition. We further prove that the model assumption is sharp for…","headline":"Identifiable Learning from Positive and Unlabeled Data via a Block Additive Density Ratio Model","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47769.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47769.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Identifiable Learning from Positive and Unlabeled Data via a Block Additive Density Ratio Model</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Chenyang Li, Wangli Xu, Peijun Sang
+      <span class="sep">&middot;</span>
+      stat.ME, stat.ML
+      <span class="sep">&middot;</span>
+      31 Dec 2026
+    </div>
+  </div><div class="summary-box">Proposes a block additive density ratio model with ReLU neural nets for PU learning, proving identifiability and providing EM-based estimation.</div><h3>Abstract</h3>
+  <p>Under the density ratio framework, positive and unlabeled learning aims to identify the mixture proportion and the density ratio function from labeled positive observations and an unlabeled sample, but neither is generally identifiable without additional assumptions. Existing identifiable density ratio models often impose restrictive linear or additive structures that cannot capture complex interactions among covariates. In this paper, we propose a block additive density ratio model that allows nonlinear interactions within covariate blocks while preserving identifiability. We establish identifiability under suitable conditions without requiring prior knowledge of the block partition. We further prove that the model assumption is sharp for identification, as allowing even a single cross-block interaction can lead to nonidentifiability. For estimation, we combine empirical likelihood with block structured ReLU neural networks and develop a generalized EM algorithm. We further establish approximation bounds, consistency, convergence rates, and asymptotic normality for the estimators. Numerical experiments demonstrate improved estimation and classification performance compared with existing linear and additive methods, particularly in the presence of nonlinear interactions. Real data applications to surveys of undeclared work and ecological species occurrence data further illustrate the practical utility of the proposed framework.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.47769" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.47769" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

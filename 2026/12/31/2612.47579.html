@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>The Illusion of Reachability: Control-Flow Fidelity of SPEC CPU Train Workloads (Extended Edition)</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="The Illusion of Reachability: Control-Flow Fidelity of SPEC CPU Train Workloads (Extended Edition)" />
+<meta name="author" content="Mahesh Madhav" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Short benchmark inputs are widely used as practical substitutes for long reference workloads during profile-guided optimization (PGO), architectural simulation, and pre-silicon validation. However, this practice assumes that short inputs faithfully capture reference behavior. Evaluating SPEC CPU2017 and SPEC CPU2026 across GCC and LLVM on AArch64 and x86-64, we find that roughly one-third of PGO binaries trained on ‘train’ inputs experience negative performance transfer on ‘ref’ inputs, whereas reference-trained binaries recover this lost performance on several regressions. To understand and quantify why, we develop a multi-dimensional control-flow fidelity methodology, on top of a Valgrind-based profiling tool (exp-branchprof) that captures branch bias,…" />
+<meta name="twitter:description" property="og:description" content="Short benchmark inputs are widely used as practical substitutes for long reference workloads during profile-guided optimization (PGO), architectural simulation, and pre-silicon validation. However, this practice assumes that short inputs faithfully capture reference behavior. Evaluating SPEC CPU2017 and SPEC CPU2026 across GCC and LLVM on AArch64 and x86-64, we find that roughly one-third of PGO binaries trained on ‘train’ inputs experience negative performance transfer on ‘ref’ inputs, whereas reference-trained binaries recover this lost performance on several regressions. To understand and quantify why, we develop a multi-dimensional control-flow fidelity methodology, on top of a Valgrind-based profiling tool (exp-branchprof) that captures branch bias,…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47579.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47579.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+01:00" />
+<meta property="article:modified_time" content="2026-12-31T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="The Illusion of Reachability: Control-Flow Fidelity of SPEC CPU Train Workloads (Extended Edition)" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Mahesh Madhav"},"dateModified":"2026-12-31T00:00:00+01:00","datePublished":"2026-12-31T00:00:00+01:00","description":"Short benchmark inputs are widely used as practical substitutes for long reference workloads during profile-guided optimization (PGO), architectural simulation, and pre-silicon validation. However, this practice assumes that short inputs faithfully capture reference behavior. Evaluating SPEC CPU2017 and SPEC CPU2026 across GCC and LLVM on AArch64 and x86-64, we find that roughly one-third of PGO binaries trained on ‘train’ inputs experience negative performance transfer on ‘ref’ inputs, whereas reference-trained binaries recover this lost performance on several regressions. To understand and quantify why, we develop a multi-dimensional control-flow fidelity methodology, on top of a Valgrind-based profiling tool (exp-branchprof) that captures branch bias,…","headline":"The Illusion of Reachability: Control-Flow Fidelity of SPEC CPU Train Workloads (Extended Edition)","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47579.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2026/12/31/2612.47579.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>The Illusion of Reachability: Control-Flow Fidelity of SPEC CPU Train Workloads (Extended Edition)</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Mahesh Madhav
+      <span class="sep">&middot;</span>
+      stat.AP
+      <span class="sep">&middot;</span>
+      31 Dec 2026
+    </div>
+  </div><div class="summary-box">Evaluates control-flow fidelity of short benchmark inputs for PGO using Valgrind profiling.</div><h3>Abstract</h3>
+  <p>Short benchmark inputs are widely used as practical substitutes for long reference workloads during profile-guided optimization (PGO), architectural simulation, and pre-silicon validation. However, this practice assumes that short inputs faithfully capture reference behavior. Evaluating SPEC CPU2017 and SPEC CPU2026 across GCC and LLVM on AArch64 and x86-64, we find that roughly one-third of PGO binaries trained on ‘train’ inputs experience negative performance transfer on ‘ref’ inputs, whereas reference-trained binaries recover this lost performance on several regressions. To understand and quantify why, we develop a multi-dimensional control-flow fidelity methodology, on top of a Valgrind-based profiling tool (exp-branchprof) that captures branch bias, short-history correlation, branch-target distributions, dynamic callgraphs, and control-flow graph (CFG) edges. We show that static reachability masks dynamic weight distortion. Missing event mass strongly tracks PGO transfer loss, offering practitioners a practical criterion; 95% dynamic-mass coverage with low total-variation distance is a conservative empirical heuristic for PGO transfer risk.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.47579" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.47579" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
