@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise" />
+<meta name="author" content="Hai-Xiao Wang" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="In modern data analysis, a single source of noisy observations is often insufficient, making data fusion essential. In clustering, for instance, multimodal sub-Gaussian noise can split each community into sub-clusters whose grouping is unidentifiable from features alone, requiring a second source such as labels or an interaction network. Yet fusing features with a network raises a core challenge: when the noise tails are unknown, the relative reliability of the two sources cannot be calibrated in advance. We address both challenges for community detection in the Degree-Corrected Contextual Stochastic Block Model with feature dimension sublinear in sample size, where community-specific centers,…" />
+<meta name="twitter:description" property="og:description" content="In modern data analysis, a single source of noisy observations is often insufficient, making data fusion essential. In clustering, for instance, multimodal sub-Gaussian noise can split each community into sub-clusters whose grouping is unidentifiable from features alone, requiring a second source such as labels or an interaction network. Yet fusing features with a network raises a core challenge: when the noise tails are unknown, the relative reliability of the two sources cannot be calibrated in advance. We address both challenges for community detection in the Degree-Corrected Contextual Stochastic Block Model with feature dimension sublinear in sample size, where community-specific centers,…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51147.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51147.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2027-01-01T00:00:00+01:00" />
+<meta property="article:modified_time" content="2027-01-01T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Hai-Xiao Wang"},"dateModified":"2027-01-01T00:00:00+01:00","datePublished":"2027-01-01T00:00:00+01:00","description":"In modern data analysis, a single source of noisy observations is often insufficient, making data fusion essential. In clustering, for instance, multimodal sub-Gaussian noise can split each community into sub-clusters whose grouping is unidentifiable from features alone, requiring a second source such as labels or an interaction network. Yet fusing features with a network raises a core challenge: when the noise tails are unknown, the relative reliability of the two sources cannot be calibrated in advance. We address both challenges for community detection in the Degree-Corrected Contextual Stochastic Block Model with feature dimension sublinear in sample size, where community-specific centers,…","headline":"When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51147.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51147.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Hai-Xiao Wang
+      <span class="sep">&middot;</span>
+      stat.ME, stat.ML, stat.TH
+      <span class="sep">&middot;</span>
+      1 Jan 2027
+    </div>
+  </div><div class="summary-box">Develops an adaptive feature-network fusion algorithm with minimax-optimal guarantees for community recovery under unknown sub-Gaussian noise.</div><h3>Abstract</h3>
+  <p>In modern data analysis, a single source of noisy observations is often insufficient, making data fusion essential. In clustering, for instance, multimodal sub-Gaussian noise can split each community into sub-clusters whose grouping is unidentifiable from features alone, requiring a second source such as labels or an interaction network. Yet fusing features with a network raises a core challenge: when the noise tails are unknown, the relative reliability of the two sources cannot be calibrated in advance. We address both challenges for community detection in the Degree-Corrected Contextual Stochastic Block Model with feature dimension sublinear in sample size, where community-specific centers, covariances, and noise tails are unknown. First, we establish a supervision barrier: whereas well-separated communities under Gaussian noise allow unsupervised recovery, labels or graph edges are necessary under sub-Gaussian noise at any separation. Second, we design an efficient adaptive fusion algorithm that resolves feature ambiguity via the network or labels and calibrates the feature-to-network weight without knowing the tails or model parameters. Above a sharp threshold in a combined graph-feature signal, our algorithm achieves exact recovery without labels even when neither source alone can, and below it attains an error rate decaying exponentially in this signal with sufficient labels. We further show that when tails can be heavier than a variance-matched Gaussian, this threshold and error exponent are minimax optimal even against an oracle knowing the noise law and model parameters. In the worst case, such tails weaken the feature signal and erase the covariance-difference gains of Gaussian models, yet adapting to unknown tails with our algorithm is asymptotically costless. Our theoretical findings are validated by extensive numerical experiments.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.51147" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.51147" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

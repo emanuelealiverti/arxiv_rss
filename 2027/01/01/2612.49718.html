@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Testing the Proportionality Assumption of an Offset When Exposure Is a Number of Persons: Poisson Regression Controlling for Age and Sex Composition</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Testing the Proportionality Assumption of an Offset When Exposure Is a Number of Persons: Poisson Regression Controlling for Age and Sex Composition" />
+<meta name="author" content="Eunjeong Song, Sehee Hong" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Entering log exposure as an offset in a count regression assumes that the expected count is proportional to exposure, that is, that the coefficient of log exposure, $b_1$, equals 1. When exposure is a number of persons, such as household size, their age and sex composition changes with exposure, so a test that ignores composition may reject proportionality even when it holds. We present a household-total model that estimates $b_1$ with composition controlled, using only household totals and the age and sex of the members. In Monte Carlo simulations with household compositions from the Korea Health Panel and a true…" />
+<meta name="twitter:description" property="og:description" content="Entering log exposure as an offset in a count regression assumes that the expected count is proportional to exposure, that is, that the coefficient of log exposure, $b_1$, equals 1. When exposure is a number of persons, such as household size, their age and sex composition changes with exposure, so a test that ignores composition may reject proportionality even when it holds. We present a household-total model that estimates $b_1$ with composition controlled, using only household totals and the age and sex of the members. In Monte Carlo simulations with household compositions from the Korea Health Panel and a true…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.49718.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.49718.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2027-01-01T00:00:00+01:00" />
+<meta property="article:modified_time" content="2027-01-01T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Testing the Proportionality Assumption of an Offset When Exposure Is a Number of Persons: Poisson Regression Controlling for Age and Sex Composition" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Eunjeong Song, Sehee Hong"},"dateModified":"2027-01-01T00:00:00+01:00","datePublished":"2027-01-01T00:00:00+01:00","description":"Entering log exposure as an offset in a count regression assumes that the expected count is proportional to exposure, that is, that the coefficient of log exposure, $b_1$, equals 1. When exposure is a number of persons, such as household size, their age and sex composition changes with exposure, so a test that ignores composition may reject proportionality even when it holds. We present a household-total model that estimates $b_1$ with composition controlled, using only household totals and the age and sex of the members. In Monte Carlo simulations with household compositions from the Korea Health Panel and a true…","headline":"Testing the Proportionality Assumption of an Offset When Exposure Is a Number of Persons: Poisson Regression Controlling for Age and Sex Composition","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.49718.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.49718.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Testing the Proportionality Assumption of an Offset When Exposure Is a Number of Persons: Poisson Regression Controlling for Age and Sex Composition</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-low">low</span>
+      Eunjeong Song, Sehee Hong
+      <span class="sep">&middot;</span>
+      stat.ME, stat.AP
+      <span class="sep">&middot;</span>
+      1 Jan 2027
+    </div>
+  </div><div class="summary-box">Proposes a household-total Poisson regression model to test log-exposure offset proportionality while controlling for household age-sex composition.</div><h3>Abstract</h3>
+  <p>Entering log exposure as an offset in a count regression assumes that the expected count is proportional to exposure, that is, that the coefficient of log exposure, $b_1$, equals 1. When exposure is a number of persons, such as household size, their age and sex composition changes with exposure, so a test that ignores composition may reject proportionality even when it holds. We present a household-total model that estimates $b_1$ with composition controlled, using only household totals and the age and sex of the members. In Monte Carlo simulations with household compositions from the Korea Health Panel and a true $b_1$ of 1, the type I error rate was 19.3-100.0% without composition controls and 4.8-6.1% in the household-total model, but up to 9.6% when individual counts also depended on the other household members (a contextual effect) to the extent estimated from the data. In the 2019-2024 panel data (32,427 household-years), $b_1$ was 0.421 for medical and 0.801 for dental outpatient visits without composition controls, but 0.783 and 0.920 in the household-total model, nearly identical to the estimates from individual counts (0.784 and 0.921). With age and sex composition controlled, expected visits per person were 14% (medical) and 5% (dental) lower when household size doubled. An offset changed the coefficient of total household income from -0.058 to -0.098 for medical visits and from 0.220 to 0.148 for dental visits. Proportionality should therefore be tested with composition controlled before a number of persons is used as an offset.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.49718" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.49718" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>

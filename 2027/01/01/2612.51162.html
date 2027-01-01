@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design</title><!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design" />
+<meta name="author" content="Ellen Meyer, Caleb Dahlke, Xun Huan" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-\alpha$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $\alpha$. We develop a nested Monte Carlo estimator…" />
+<meta name="twitter:description" property="og:description" content="Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-\alpha$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $\alpha$. We develop a nested Monte Carlo estimator…" />
+<link rel="canonical" href="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51162.html" />
+<meta property="og:url" content="https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51162.html" />
+<meta property="og:site_name" content="Stat arXiv of the Last Week" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2027-01-01T00:00:00+01:00" />
+<meta property="article:modified_time" content="2027-01-01T00:00:00+01:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Ellen Meyer, Caleb Dahlke, Xun Huan"},"dateModified":"2027-01-01T00:00:00+01:00","datePublished":"2027-01-01T00:00:00+01:00","description":"Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-\\alpha$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $\\alpha$. We develop a nested Monte Carlo estimator…","headline":"Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design","mainEntityOfPage":{"@type":"WebPage","@id":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51162.html"},"url":"https://emanuelealiverti.github.io/arxiv_rss/2027/01/01/2612.51162.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link type="application/atom+xml" rel="alternate" href="https://emanuelealiverti.github.io/arxiv_rss/feed.xml" title="Stat arXiv of the Last Week" /><link rel="shortcut icon" type="image/x-icon" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&display=swap" />
+  <link rel="stylesheet" href="/arxiv_rss/assets/css/main.css" />
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']]
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+    <main aria-label="Content">
+      <div class="w">
+        <div class="post-nav">
+  <a class="back-link" href="/arxiv_rss/">&larr; back</a>
+  <button class="unmark-btn" id="unmark-btn">don't mark as read</button>
+</div>
+
+<article>
+  <div class="post-header">
+    <h1>Conditional Value-at-Risk Information Gain for Risk-Aware Bayesian Optimal Experimental Design</h1>
+    <div class="post-meta-block">
+      <span class="badge badge-medium">medium</span>
+      Ellen Meyer, Caleb Dahlke, Xun Huan
+      <span class="sep">&middot;</span>
+      stat.CO, stat.ME
+      <span class="sep">&middot;</span>
+      1 Jan 2027
+    </div>
+  </div><div class="summary-box">Proposes a risk-aware CVaR information gain criterion for Bayesian optimal experimental design, with nested Monte Carlo estimation and bias/variance bounds.</div><h3>Abstract</h3>
+  <p>Bayesian optimal experimental design typically maximizes the expected information gain (EIG), which averages the information gain over all possible outcomes. However, a design that is highly informative on average can still have a sizable chance of an uninformative outcome. We propose a risk-aware criterion, the conditional value-at-risk (CVaR) information gain, or CVaR-IG, which averages the information gain over the least informative $1-\alpha$ fraction of outcomes. We show that the CVaR-IG is also the smallest mean information gain over all models obtained from reweighting the prior and likelihood within a bound set by $\alpha$. We develop a nested Monte Carlo estimator with different sample reuse strategies, and we bound its bias from below and its variance from above. Setting $\alpha=0$ also gives an estimator of the EIG. With full sample reuse, our estimator has the same bias as the standard nested Monte Carlo estimator and a lower variance in all our examples. We demonstrate our approach on a linear-Gaussian benchmark, a nonlinear test problem, and a sensor placement problem for contaminant source detection in domains obstructed by buildings.</p>
+
+
+  <div class="paper-actions">
+    <a class="paper-btn paper-btn-primary" href="https://arxiv.org/abs/2612.51162" target="_blank" rel="noopener">Read full paper</a>
+    <a class="paper-btn paper-btn-secondary" href="https://arxiv.org/pdf/2612.51162" target="_blank" rel="noopener">Read PDF</a>
+  </div>
+</article>
+
+<script>
+(function () {
+  var key = 'read:' + window.location.pathname;
+  localStorage.setItem(key, '1');
+  var btn = document.getElementById('unmark-btn');
+  btn.onclick = function () {
+    localStorage.removeItem(key);
+    btn.textContent = 'kept unread';
+    btn.disabled = true;
+  };
+})();
+</script>
+
+      </div>
+    </main>
+  </body>
+</html>
